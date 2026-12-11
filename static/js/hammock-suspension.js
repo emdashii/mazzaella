@@ -23,7 +23,6 @@ document.addEventListener('DOMContentLoaded', function () {
 		});
 	});
 	function calculateSuspensionOptions() {
-		// Get input values
 		const minFoldLength = parseFloat(document.getElementById('minFoldLength').value);
 		const lengths = [
 			parseFloat(document.getElementById('length1').value),
@@ -31,24 +30,20 @@ document.addEventListener('DOMContentLoaded', function () {
 			parseFloat(document.getElementById('length3').value),
 			parseFloat(document.getElementById('length4').value),
 		].filter(length => !isNaN(length) && length > 0);
-		// Get loop types
 		const types = [
 			document.getElementById('length1type').value,
 			document.getElementById('length2type').value,
 			document.getElementById('length3type').value,
 			document.getElementById('length4type').value,
 		].slice(0, lengths.length);
-		// Calculate rope needed for each loop
 		function calculateRopeNeeded(length, type) {
 			const buryLength = parseFloat(document.getElementById('minBuryLength').value);
 			if (type === 'dogbone') {
 				return length + buryLength * 2;
 			} else {
-				// continuous loop
 				return length * 2 + buryLength * 2;
 			}
 		}
-		// Calculate rope requirements
 		const ropeRequirements = lengths.map((length, index) => ({
 			loopNumber: index + 1,
 			loopLength: length,
@@ -56,18 +51,14 @@ document.addEventListener('DOMContentLoaded', function () {
 			ropeNeeded: calculateRopeNeeded(length, types[index]),
 		}));
 		const totalRopeNeeded = ropeRequirements.reduce((sum, req) => sum + req.ropeNeeded, 0);
-		// Object to store possible lengths and their combinations
-		const lengthCombinations = new Map(); // key: final length, value: array of combinations
-		// Calculate all possible folded lengths for a single loop
+		const lengthCombinations = new Map();
 		function getFoldedLengths(originalLength) {
 			const lengths = [];
 			let currentLength = originalLength;
 			let folds = 0;
 
-			// Add the full length
 			lengths.push({ length: currentLength, folds: folds });
 
-			// Keep folding in half until we reach minimum fold length
 			while (currentLength >= minFoldLength * 2) {
 				currentLength = currentLength / 2;
 				folds++;
@@ -77,7 +68,6 @@ document.addEventListener('DOMContentLoaded', function () {
 			return lengths;
 		}
 
-		// Generate all possible combinations of indices
 		function* generateCombinations(arr, size) {
 			if (size === 1) {
 				for (let i = 0; i < arr.length; i++) {
@@ -95,7 +85,6 @@ document.addEventListener('DOMContentLoaded', function () {
 			}
 		}
 
-		// Calculate all possible combinations
 		function calculateCombinations(lengths) {
 			const loopData = lengths.map((length, index) => ({
 				originalLength: length,
@@ -105,20 +94,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
 			const indices = [...Array(loopData.length).keys()];
 
-			// For each possible number of loops to combine (1 to total loops)
 			for (let numLoops = 1; numLoops <= loopData.length; numLoops++) {
-				// Generate all possible combinations of that many loops
 				for (const indexCombo of generateCombinations(indices, numLoops)) {
-					// Get all possible folding combinations for these loops
 					const foldingCombos = indexCombo.map(index => loopData[index].foldedOptions);
 
-					// Generate cartesian product of folding options
 					const cartesian = (...arrays) =>
 						arrays.reduce((acc, array) => acc.flatMap(x => array.map(y => [...x, y])), [[]]);
 
 					const allFoldingCombos = cartesian(...foldingCombos);
 
-					// Calculate sum for each folding combination
 					allFoldingCombos.forEach(foldingCombo => {
 						const sum = foldingCombo.reduce((acc, fold) => acc + fold.length, 0);
 						const combination = foldingCombo.map((fold, i) => ({
@@ -131,7 +115,6 @@ document.addEventListener('DOMContentLoaded', function () {
 				}
 			}
 		}
-		// Calculate average spacing between available lengths
 		function calculateAverageSpacing(sortedLengths) {
 			if (sortedLengths.length < 2) return 0;
 
@@ -151,7 +134,6 @@ document.addEventListener('DOMContentLoaded', function () {
 			};
 		}
 
-		// Format combination description
 		function formatCombination(combination) {
 			return combination
 				.map(part => {
@@ -161,35 +143,28 @@ document.addEventListener('DOMContentLoaded', function () {
 				.join(' + ');
 		}
 
-		// Calculate all combinations
 		calculateCombinations(lengths);
 
-		// Sort lengths for display
 		const sortedLengths = Array.from(lengthCombinations.keys()).sort((a, b) => a - b);
 		const spacing = calculateAverageSpacing(sortedLengths);
 
-		// Create display HTML
 		const resultsDiv = document.getElementById('results');
 		let html = '<div class="container mt-4">';
 
-		// Summary section
 		html += '<div class="card mb-4">';
 		html += '<div class="card-header"><strong>Summary</strong></div>';
 		html += '<div class="card-body">';
-		// Length range and count
 		html += `<h5 class="mb-3">Length Coverage</h5>`;
 		html += `<p>Number of possible lengths: ${sortedLengths.length}</p>`;
 		html += `<p>Range: ${sortedLengths[0].toFixed(1)} to ${sortedLengths[sortedLengths.length - 1].toFixed(
 			1,
 		)} inches (${(sortedLengths[sortedLengths.length - 1].toFixed(1) / 12).toFixed(1)} feet)</p>`;
 
-		// Spacing analysis
 		html += `<h5 class="mb-3 mt-4">Length Spacing</h5>`;
 		html += `<p>Average spacing between lengths: ${spacing.average.toFixed(1)} inches</p>`;
 		html += `<p>Minimum spacing: ${spacing.minimum.toFixed(1)} inches</p>`;
 		html += `<p>Maximum spacing: ${spacing.maximum.toFixed(1)} inches</p>`;
 
-		// Rope requirements
 		html += `<h5 class="mb-3 mt-4">Rope Requirements</h5>`;
 		html += '<div class="table-responsive"><table class="table table-sm">';
 		html += '<thead><tr><th>#</th><th>Length</th><th>Type</th><th>Rope Needed</th></tr></thead>';
@@ -212,7 +187,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
 		html += '</div></div>';
 
-		// Detailed results section
 		html += '<div class="card">';
 		html += '<div class="card-header"><strong>All Possible Lengths and Combinations</strong></div>';
 		html += '<div class="card-body">';
@@ -229,7 +203,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
 		html += '</div></div></div>';
 
-		// Display results
 		resultsDiv.innerHTML = html;
 	}
 });

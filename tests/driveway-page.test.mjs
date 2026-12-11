@@ -1,6 +1,3 @@
-// Drives the built driveway clearance page in headless Chromium.
-// Skips (with the reason) when Chromium or Hugo is missing.
-// Run with: node --test tests/
 import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildSite, missingTools, openBrowser } from './browser.mjs';
@@ -8,9 +5,7 @@ import { buildSite, missingTools, openBrowser } from './browser.mjs';
 const PAGE = '/posts/driveway-clearance/';
 const skip = missingTools();
 
-// What the visitor can currently read and reach in the results area.
 function snapshot() {
-	// The scene: everything from the headline down to the share button.
 	const out = document.getElementById('dc-scene').closest('#dc-output') || document.getElementById('dc-scene');
 	const rows = [...document.querySelectorAll('#dc-results tr')];
 	return {
@@ -24,8 +19,6 @@ function snapshot() {
 	};
 }
 
-// Sets an input's value the way typing does: clear it, insert text, so the
-// browser sanitises it and fires real input events.
 async function typeInto(b, selector, text) {
 	await b.run(s => {
 		const el = document.querySelector(s);
@@ -66,7 +59,6 @@ describe('driveway clearance page', { skip: skip ?? false }, () => {
 		await b?.close();
 		site?.remove();
 	});
-	// Loads the page with the driveway editor open, as someone editing it has.
 	const load = async (hash = '') => {
 		await b.goto(PAGE + hash);
 		await b.run(() => (document.querySelector('.dc details').open = true));
@@ -91,19 +83,16 @@ describe('driveway clearance page', { skip: skip ?? false }, () => {
 				await load();
 				const before = await b.run(snapshot);
 				const original = await b.run(s => document.querySelector(s).value, selector);
-				// Start the drive so withdrawing the answer must also stop it.
 				await b.run(() => document.getElementById('dc-play').click());
 				await typeInto(b, selector, text);
 				const bad = await b.run(snapshot);
 				answerWithdrawn(bad, error);
 				assert.equal(bad.hash, before.hash, 'the share link must keep the last real answer');
 				if (text !== '-4') assert.equal(await b.run(s => document.querySelector(s).getAttribute('aria-invalid'), selector), 'true');
-				// The slider no longer moves once the drive is stopped.
 				const pos = await b.run(() => document.getElementById('dc-position').value);
 				await b.run(() => new Promise(r => setTimeout(r, 150)));
 				assert.equal(await b.run(() => document.getElementById('dc-position').value), pos);
 
-				// Editing the car meanwhile must not bring back an answer for the old profile.
 				await typeInto(b, '#dc-wheelbase', '110');
 				answerWithdrawn(await b.run(snapshot), error);
 
@@ -143,8 +132,6 @@ describe('driveway clearance page', { skip: skip ?? false }, () => {
 		await load();
 		await typeInto(b, '#dc-wheelbase', '');
 		answerWithdrawn(await b.run(snapshot), /every car measurement needs a number/);
-		// Hiding the chart can deliver a final pointerleave after the analysis
-		// has been cleared. It must not try to read the discarded sweeps.
 		await b.run(() => document.getElementById('dc-chart').dispatchEvent(new PointerEvent('pointerleave')));
 		assert.deepEqual(b.errors, []);
 		await typeInto(b, '#dc-wheelbase', '111');
@@ -152,7 +139,6 @@ describe('driveway clearance page', { skip: skip ?? false }, () => {
 	});
 
 	test('the safety margin on screen is the one both rows use', async () => {
-		// Full-size pickup: both directions have about 1.8 in to spare.
 		await load('#car=145,32,38,52,12,20,9.5');
 		const steps = [
 			['1', ['dc-clear', 'dc-clear'], ''],
@@ -177,15 +163,12 @@ describe('driveway clearance page', { skip: skip ?? false }, () => {
 	});
 
 	describe('the headline agrees with both verdict rows', () => {
-		// One profile where the front bumper meets a dip; swapping the car's
-		// front and rear swaps which direction is worse. Raising every height
-		// by 1.2 in lifts both gaps. Margins pick the verdicts.
 		const dw = 'dw=-48:0,0:0,48:-8.6,84:-16.2,108:-12.9,156:-18.4';
-		const base = '108,26,30,48,6,9,7'; // nose -0.8, tail 1.4
-		const raised = '108,26,30,48,7.2,10.2,8.2'; // nose 0.4, tail 2.6
-		const low = '108,26,30,48,4.4,7.4,5.4'; // nose -2.4, tail -0.2
-		const swapped = '108,26,48,30,9,6,7'; // nose 1.4, tail -0.8
-		const swappedRaised = '108,26,48,30,10.2,7.2,8.2'; // nose 2.6, tail 0.4
+		const base = '108,26,30,48,6,9,7';
+		const raised = '108,26,30,48,7.2,10.2,8.2';
+		const low = '108,26,30,48,4.4,7.4,5.4';
+		const swapped = '108,26,48,30,9,6,7';
+		const swappedRaised = '108,26,48,30,10.2,7.2,8.2';
 		const cases = [
 			[raised, 0.25, 'clear', 'clear', 'this car makes it, either direction.'],
 			[raised, 3, 'tight', 'tight', 'too close to call either way: less than 3.0 in to spare.'],
@@ -207,8 +190,6 @@ describe('driveway clearance page', { skip: skip ?? false }, () => {
 		}
 	});
 
-	// Every result cell, and the show-me buttons especially, must sit inside
-	// the calculator's column; the page must not scroll sideways.
 	function layout() {
 		const box = document.querySelector('.dc').getBoundingClientRect();
 		const inside = el => {
@@ -235,9 +216,6 @@ describe('driveway clearance page', { skip: skip ?? false }, () => {
 				assert.deepEqual(l.outside, []);
 				assert.ok(l.editorOverflow <= 0, `driveway editor scrolls sideways by ${l.editorOverflow}px`);
 
-				// Tab from the safety margin reaches both show-me buttons in order,
-				// and Enter on each jumps to that direction's tightest spot.
-				// Start on the other direction so the first jump is visible.
 				await b.run(() => {
 					const r = document.querySelector('input[name="dc-orient"][value="tail-in"]');
 					r.checked = true;
@@ -253,7 +231,6 @@ describe('driveway clearance page', { skip: skip ?? false }, () => {
 					});
 					assert.equal(focused.o, o);
 					assert.ok(focused.inView, `${o} show-me button is off screen when focused`);
-					// Move away from the tightest spot first, so the jump is visible.
 					await b.run(() => {
 						const s = document.getElementById('dc-position');
 						s.value = 0;
@@ -270,9 +247,6 @@ describe('driveway clearance page', { skip: skip ?? false }, () => {
 					assert.match(after.label, /tightest now: underbody/);
 				}
 
-				// The driveway editor scrolls inside its own box; focusing its last
-				// cell brings that cell into view with the column headings still
-				// showing above it.
 				const editor = await b.run(() => {
 					const scroller = document.querySelector('.dc-profile-scroll');
 					const inputs = scroller.querySelectorAll('input');

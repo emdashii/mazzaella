@@ -1,5 +1,3 @@
-/* driveway clearance calculator. Colours come from the theme's Flexoki variables. */
-
 .dc {
 	--dc-gap: 0.75rem;
 	font-variant-numeric: tabular-nums;
@@ -97,8 +95,6 @@
 	border-color: var(--red);
 }
 
-/* No answer for the inputs on screen. Keep the space so the page doesn't
-   jump under someone mid-edit. */
 .dc-stale {
 	visibility: hidden;
 }
@@ -226,8 +222,6 @@
 	accent-color: var(--blue);
 }
 
-/* The theme makes every table its own sideways scroller; this one scrolls
-   in .dc-profile-scroll instead, so its headings can stick. */
 .dc .dc-profile {
 	display: table;
 	overflow: visible;
@@ -243,7 +237,6 @@
 }
 
 .dc-profile input[type='number'] {
-	/* Fits four columns in a 320px screen; full width from about 32rem. */
 	inline-size: clamp(4.5rem, 22cqi, 7rem);
 }
 
@@ -295,8 +288,6 @@
 	}
 }
 
-/* Narrow: each direction becomes a block, with its action beside the name
-   and the detail on its own line, so nothing runs past the edge. */
 @container dc (width < 36rem) {
 	.dc-results,
 	.dc-results tbody {
@@ -312,7 +303,6 @@
 		border-block-start: 1px solid var(--bg2);
 	}
 
-	/* Beats the theme's boxed table cells; the row draws the rule. */
 	.dc .dc-results th,
 	.dc .dc-results td {
 		padding: 0;

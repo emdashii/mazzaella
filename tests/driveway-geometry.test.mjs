@@ -1,5 +1,3 @@
-// Checks the driveway clearance model against cases with a closed-form answer.
-// Run with: node --test tests/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
@@ -10,7 +8,7 @@ const G = require('../static/js/driveway-geometry.js');
 const deg = d => (d * Math.PI) / 180;
 const car = over => ({
 	wheelbase: 108,
-	tireDiameter: 0.002, // a point tire, so textbook formulas apply exactly
+	tireDiameter: 0.002,
 	frontOverhang: 36,
 	rearOverhang: 40,
 	frontHeight: 7,
@@ -27,7 +25,6 @@ test('flat ground: the lowest point is the lowest input height', () => {
 
 test('sharp crest: belly clearance matches c - (L/2) tan(angle/2)', () => {
 	const a = deg(13);
-	// Flat street, then a 13 degree drop that runs well past the wheelbase.
 	const pts = [{ x: -100, y: 0 }, { x: 0, y: 0 }, { x: 400 * Math.cos(a), y: -400 * Math.sin(a) }];
 	const r = G.analyze(pts, car({ frontHeight: 50, rearHeight: 50 }), 0.25);
 	const expected = 5 - 54 * Math.tan(a / 2);
@@ -37,15 +34,12 @@ test('sharp crest: belly clearance matches c - (L/2) tan(angle/2)', () => {
 
 test('sharp sag: bumper clearance matches h - overhang tan(angle)', () => {
 	const a = deg(10);
-	// Flat, then a 10 degree climb: the leading bumper meets the rise first.
 	const pts = [{ x: -100, y: 0 }, { x: 0, y: 0 }, { x: 400 * Math.cos(a), y: 400 * Math.sin(a) }];
 	const r = G.analyze(pts, car({ clearance: 50 }), 0.25);
 	const nose = r['nose-in'].worst;
 	const tail = r['tail-in'].worst;
 	assert.equal(nose.part, 'front bumper');
 	assert.ok(Math.abs(nose.clearance - (7 - 36 * Math.tan(a))) < 0.05);
-	// Backing in, the rear bumper leads (11 - 40 tan a = 3.9) but the front
-	// bumper still trails through the same corner (7 - 36 tan a = 0.65).
 	assert.equal(tail.part, 'front bumper');
 	assert.ok(Math.abs(tail.clearance - nose.clearance) < 0.05);
 	const rearOnly = G.analyze(pts, car({ clearance: 50, frontHeight: 50 }), 0.25)['tail-in'].worst;
@@ -62,12 +56,9 @@ test('real tires roll over a sharp crest and add clearance', () => {
 });
 
 test('a profile that stops mid-slope keeps going at that slope', () => {
-	// Stopping on a steady 10 degree drop must not add a sag that bumpers hit.
 	const a = deg(10);
 	const pts = [{ x: -100, y: 0 }, { x: 0, y: 0 }, { x: 240, y: -240 * Math.tan(a) }];
 	assert.ok(Math.abs(G.heightAt(G.buildGround(pts), 400) + 400 * Math.tan(a)) < 1e-9);
-	// Bumpers only gain clearance going over a crest, so the tightest moment
-	// is parked on the flat street with the front bumper at its own height.
 	for (const o of ['nose-in', 'tail-in']) {
 		const worst = G.analyze(pts, car({ clearance: 50 }), 0.25)[o].worst;
 		assert.ok(Math.abs(worst.clearance - 7) < 1e-6, `${o}: ${worst.clearance}`);
@@ -82,7 +73,6 @@ test('validateCar rejects any car whose wheels would leave the run-out', () => {
 		const r = G.analyze(pts, c, 2);
 		for (const o of ['nose-in', 'tail-in']) {
 			assert.ok(r[o].samples.every(s => Number.isFinite(s.clearance)), `wheelbase ${wheelbase} ${o}`);
-			// Starting on the flat run-out, the trailing wheel sits at full tire height.
 			const first = G.pose(r.ground, c, o, r[o].from);
 			assert.ok(Math.abs(first.trailing.y - G.heightAt(r.ground, first.trailing.x) - 15) < 1e-6, `wheelbase ${wheelbase} ${o}`);
 		}
@@ -119,9 +109,6 @@ test('slope readings and points convert both ways', () => {
 	});
 });
 
-// Underside gap at one pose. The gap between two piecewise-straight lines
-// is smallest at a segment end or a ground vertex, so a narrow ground peak
-// between any two sample points must still be found.
 test('a pose finds a narrow ground peak that sits between underside samples', () => {
 	const c = { wheelbase: 100, tireDiameter: 1, frontOverhang: 0, rearOverhang: 0, frontHeight: 0.05, rearHeight: 0.05, clearance: 0.05 };
 	const pts = [{ x: -100, y: 0 }, { x: 0.4, y: 0 }, { x: 0.5, y: 0.1 }, { x: 0.6, y: 0 }, { x: 200, y: 0 }];
@@ -135,13 +122,9 @@ test('a pose finds a narrow ground peak that sits between underside samples', ()
 	}
 });
 
-// Flat street with one spike 0.2 in wide. The trailing axle sits at x = 0, so
-// the leading axle is at x = 100 and the leading bumper runs past it.
 const spikeCar = { wheelbase: 100, tireDiameter: 0.002, frontOverhang: 30, rearOverhang: 40, frontHeight: 6, rearHeight: 10, clearance: 8 };
 const spike = (x, h) => [{ x: -200, y: 0 }, { x: x - 0.1, y: 0 }, { x, y: h }, { x: x + 0.1, y: 0 }, { x: 400, y: 0 }];
 const spikeMin = (o, x, h) => G.pose(G.buildGround(spike(x, h)), spikeCar, o, 0).min;
-// Leading bumper underside height at x, and a spike x halfway between the old
-// one-inch samples on that bumper segment.
 const bumper = {
 	'nose-in': { part: 'front bumper', between: 115, heightAt: x => 8 - ((x - 100) / 30) * 2 },
 	'tail-in': { part: 'rear bumper', between: 120, heightAt: x => 8 + ((x - 100) / 40) * 2 },
@@ -181,7 +164,6 @@ test('a bumper with no overhang is a vertical segment; its lower end counts', ()
 });
 
 test('pose minimum matches a dense check of the underside on bumpy profiles', () => {
-	// Seeded, so a failure reproduces.
 	let seed = 7;
 	const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 	for (let trial = 0; trial < 40; trial++) {
@@ -201,8 +183,6 @@ test('pose minimum matches a dense check of the underside on bumpy profiles', ()
 					dense = Math.min(dense, y - G.heightAt(ground, x));
 				}
 			}
-			// Exact minimum is never above any sampled gap, and the dense
-			// samples (spacing under 0.05 in) land within a hair of it.
 			assert.ok(p.min.clearance <= dense + 1e-9, `trial ${trial} ${o}: ${p.min.clearance} > ${dense}`);
 			assert.ok(dense - p.min.clearance < 0.15, `trial ${trial} ${o}: ${p.min.clearance} vs ${dense}`);
 		}
@@ -210,9 +190,6 @@ test('pose minimum matches a dense check of the underside on bumpy profiles', ()
 });
 
 test("one-inch travel steps match tenth-inch steps for every preset on Elliott's driveway", () => {
-	// Backs the page's "less than 0.01 in" note. Travel between poses is still
-	// sampled, so this compares; it does not prove a bound for every profile.
-	// Same numbers as PRESETS in static/js/driveway-clearance.js.
 	const cars = {
 		sedan: { wheelbase: 111, tireDiameter: 26, frontOverhang: 38, rearOverhang: 42, frontHeight: 6.5, rearHeight: 11, clearance: 5.5 },
 		sports: { wheelbase: 100, tireDiameter: 25, frontOverhang: 37, rearOverhang: 34, frontHeight: 4.5, rearHeight: 9, clearance: 4.5 },

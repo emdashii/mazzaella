@@ -5,10 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- author -->
   <meta name="author" content="{{ .Site.Params.author }}">
 
-  <!-- description -->
   {{ if .Description }}
   <meta name="description" content="{{ .Description }}">
   {{ else if and .IsPage .Summary }}
@@ -17,43 +15,34 @@
   <meta name="description" content="{{ .Site.Params.description }}">
   {{ end }}
 
-  <!-- favicon -->
   <link rel="apple-touch-icon" sizes="180x180" href="{{ "images/apple-touch-icon.png" | absURL }}">
   <link rel="icon" type="image/png" sizes="32x32" href="{{ "images/favicon-32x32.png" | absURL }}">
   <link rel="icon" type="image/png" sizes="16x16" href="{{ "images/favicon-16x16.png" | absURL }}">
   <link rel="manifest" href="{{ "images/site.webmanifest" | absURL }}">
 
-  <!-- keywords -->
   {{ if .Keywords }}
   <meta name="keywords" content='{{ delimit .Keywords " " }}{{ with .Site.Params.keywords }} {{ delimit . " " }}{{ end }}'>
   {{ else if .Site.Params.keywords }}
   <meta name="keywords" content='{{ delimit .Site.Params.keywords " " }}'>
   {{ end }}
 
-  <!-- math -->
   {{ if or .Params.math .Site.Params.math }}
   {{ partial "math.html" . }}
   {{ end }}
 
-  <!-- buymeacoffee -->
   {{ .Site.Params.buymeacoffee.code | safeHTML }}
 
-  <!-- opengraph -->
   {{ template "_internal/opengraph.html" . }}
 
-  <!-- permalink -->
   <link rel="canonical" href="{{ .Permalink }}">
 
-  <!-- rss -->
   {{ range .AlternativeOutputFormats -}}
   {{ printf `
   <link rel="%s" type="%s" href="%s" title="%s" />` .Rel .MediaType.Type .Permalink $.Site.Title | safeHTML }}
   {{ end -}}
 
-  <!-- schema -->
   {{ template "_internal/schema.html" . }}
 
-  <!-- style -->
   {{ $options := dict "transpiler" "dartsass" "targetPath" "css/common.css" }}
   {{ with resources.Get "sass/layouts/common.scss" | toCSS $options | postCSS | minify | fingerprint }}
     <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
@@ -64,17 +53,14 @@
     <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
   {{ end }}
 
-  <!-- title -->
   {{ if .IsHome }}
   <title>{{ .Site.Title }}</title>
   {{ else }}
   <title>{{ .Title }} - {{ .Site.Title }}</title>
   {{ end }}
 
-  <!-- twitter -->
   {{ template "_internal/twitter_cards.html" . }}
 
-  <!-- analytics: production builds only; data-domains skips deploy previews -->
   {{ if hugo.IsProduction }}
   <script defer src="https://cloud.umami.is/script.js" data-website-id="05154cb7-f825-40a9-960c-13a6fcaed9f7" data-domains="mazzaella.com"></script>
   {{ end }}
@@ -90,20 +76,16 @@
     {{ partial "footer.html" . }}
   </div>
 
-  <!-- javascript -->
   <script src='{{ "js/script.js" | absURL }}' defer></script>
 
-  <!-- custom css -->
   {{ range .Site.Params.customCSS }}
   <link media="screen" rel="stylesheet" href="{{ . | absURL }}" />
   {{ end }}
 
-  <!-- custom js -->
   {{ range .Site.Params.customJS }}
   <script src="{{ . | absURL }}"></script>
   {{ end }}
 
-  <!-- google analytics: disabled until the measurement plan is ready -->
   {{ template "_internal/google_analytics.html" . }}
 
 </body>

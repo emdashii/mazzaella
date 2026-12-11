@@ -1,17 +1,3 @@
-// driveway-geometry.js - side-view clearance model for a car crossing a driveway.
-//
-// Units are inches. x runs along the driveway from the street (low x) toward
-// the garage (high x); y is height. The driveway is a polyline of measured
-// points, extended past both ends at the slope of the end segments, so a
-// profile that stops mid-slope does not grow a fake sag or crest.
-//
-// The car is rigid (no suspension travel). Each tire is a circle that rolls on
-// the polyline, so a wheel centre is the highest point a circle of the tire's
-// radius can sit at above a given x. The underside is a polyline in the car's
-// frame: trailing bumper, underbody at the trailing axle, underbody at the
-// leading axle, leading bumper. Clearance is the vertical gap between that
-// polyline and the ground directly below it.
-
 (function (root, factory) {
 	const api = factory();
 	if (typeof module !== 'undefined' && module.exports) module.exports = api;
@@ -19,7 +5,6 @@
 })(typeof self !== 'undefined' ? self : this, function () {
 	'use strict';
 
-	// Horizontal run added before the first and after the last measured point.
 	const RUN_OUT = 420;
 
 	function buildGround(points) {
@@ -66,9 +51,6 @@
 		return (p[i + 1].y - p[i].y) / (p[i + 1].x - p[i].x);
 	}
 
-	// Height of a tire's centre when the tire rests on the ground above x.
-	// The tire touches either a segment's interior (centre sits R along the
-	// segment's normal) or a vertex (centre sits on a circle round the vertex).
 	function wheelCenterY(ground, x, r) {
 		const p = ground.pts;
 		let best = -Infinity;
@@ -82,7 +64,6 @@
 			const len = Math.hypot(dx, dy);
 			const tx = dx / len;
 			const ty = dy / len;
-			// Contact point on the segment for a centre directly above x.
 			const cx = x + r * ty;
 			if (cx >= a.x && cx <= b.x) {
 				const y = a.y + ((cx - a.x) / dx) * dy + r * tx;
@@ -99,9 +80,6 @@
 		return best;
 	}
 
-	// Place the leading wheel one wheelbase from the trailing wheel, both on
-	// the ground. The gap to the trailing centre grows with x over this range,
-	// so bisection finds it.
 	function leadingWheel(ground, trailing, wheelbase, r) {
 		let lo = trailing.x;
 		let hi = trailing.x + wheelbase;
@@ -115,9 +93,6 @@
 		return { x, y: wheelCenterY(ground, x, r) };
 	}
 
-	// Underside polyline in the car frame: x forward from the trailing axle,
-	// y = height above level ground. orientation 'nose-in' puts the front
-	// bumper toward the garage; 'tail-in' puts the rear bumper there.
 	function underside(car, orientation) {
 		const L = car.wheelbase;
 		const front = { overhang: car.frontOverhang, height: car.frontHeight, name: 'front bumper' };
@@ -126,14 +101,11 @@
 		return [
 			{ x: -trail.overhang, y: trail.height, part: trail.name },
 			{ x: 0, y: car.clearance, part: 'underbody' },
-			// Names the leading overhang that starts here (see segmentName).
 			{ x: L, y: car.clearance, part: lead.name },
 			{ x: L + lead.overhang, y: lead.height, part: null },
 		];
 	}
 
-	// Each underside segment is named after the part it belongs to: the
-	// trailing overhang, the belly, then the leading overhang.
 	function segmentName(poly, i) {
 		return i === 0 ? poly[0].part : i === 1 ? 'underbody' : poly[2].part;
 	}
@@ -160,16 +132,10 @@
 		return { trailing, leading, r, pitch, underside: world, toWorld, min };
 	}
 
-	// Smallest vertical gap between one straight underside segment and the
-	// ground. Both are straight between the ground's vertices, so the gap is
-	// too, and its minimum is at a segment end or at a ground vertex inside the
-	// segment's span. Checking exactly those points is exact for this pose.
 	function segmentMin(ground, a, b) {
 		const lo = a.x <= b.x ? a : b;
 		const hi = a.x <= b.x ? b : a;
 		const gap = (x, y) => ({ clearance: y - heightAt(ground, x), x, y });
-		// A segment that is vertical in the world spans no ground, so only its
-		// lower end can be closest.
 		if (hi.x - lo.x < 1e-9) return gap(lo.x, Math.min(lo.y, hi.y));
 		let best = gap(lo.x, lo.y);
 		const end = gap(hi.x, hi.y);
@@ -184,8 +150,6 @@
 		return best;
 	}
 
-	// Trailing-axle positions that take the car from fully on the street to
-	// fully past the last measured point.
 	function travelRange(ground, car, orientation) {
 		const poly = underside(car, orientation);
 		const back = -poly[0].x + car.tireDiameter / 2;
@@ -212,7 +176,6 @@
 		const nonNegative = ['frontOverhang', 'rearOverhang', 'frontHeight', 'rearHeight', 'clearance'];
 		for (const k of positive) if (!(car[k] > 0)) problems.push(k);
 		for (const k of nonNegative) if (!(car[k] >= 0)) problems.push(k);
-		// The wheels must stay on the run-out at both ends of travelRange.
 		if (car.wheelbase + Math.max(car.frontOverhang, car.rearOverhang) + car.tireDiameter / 2 + 6 > RUN_OUT) problems.push('length');
 		return problems;
 	}
@@ -226,9 +189,6 @@
 		};
 	}
 
-	// Profile helpers. A slope reading is a board laid along the driveway:
-	// its length (inches) and the angle a level reads on it, positive downhill
-	// when walking from the street toward the garage.
 	function pointsFromSlopes(readings, start = { x: 0, y: 0 }) {
 		const out = [{ x: start.x, y: start.y }];
 		for (const { length, degrees } of readings) {
@@ -249,11 +209,6 @@
 		return out;
 	}
 
-	// Elliott's driveway, left tire track, measured 2026-10-26 with a 2 ft
-	// level: rest one end where the last reading landed, hold it level, and
-	// measure the drop at the far end. x = 0 is the top of a patch hump at the
-	// street edge. The two street points (about 3/4 in below the hump) are
-	// assumed, not measured.
 	const HOME_DROPS = [3.5, 6, 5.25, 5.75, 5, 5.5, 6, 6, 5.5, 5, 4, 4, 3.75];
 	const HOME_POINTS = [{ x: -48, y: -0.75 }, { x: -24, y: -0.75 }, { x: 0, y: 0 }];
 	HOME_DROPS.forEach((d, i) => HOME_POINTS.push({ x: (i + 1) * 24, y: HOME_POINTS[HOME_POINTS.length - 1].y - d }));
