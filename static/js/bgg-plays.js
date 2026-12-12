@@ -121,12 +121,9 @@ async function getPlaysData(username) {
 		const isFresh = Date.now() - parsedData.timestamp < CACHE_EXPIRY;
 
 		if (isFresh && parsedData.username === username) {
-			console.log('Using cached plays data');
 			return parsedData;
 		}
 	}
-
-	console.log('Fetching fresh plays data from BGG API');
 
 	const data = {
 		username: username,
@@ -254,7 +251,6 @@ async function enrichWithUserRatings(games, username) {
 		let response = await fetch(url);
 
 		if (response.status === 202) {
-			console.log('BGG is processing collection request, waiting...');
 			await new Promise(resolve => setTimeout(resolve, 3000));
 			return enrichWithUserRatings(games, username);
 		}
@@ -283,8 +279,6 @@ async function enrichWithUserRatings(games, username) {
 				}
 			}
 		});
-
-		console.log('Collection ratings loaded');
 	} catch (error) {
 		console.error('Error fetching collection ratings:', error);
 	}

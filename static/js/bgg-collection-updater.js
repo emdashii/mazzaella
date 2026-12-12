@@ -215,8 +215,6 @@ async function fetchGameDetails(gameIds, collectionItems) {
 				const index = enrichedItems.findIndex(ci => ci.objectid === gameId);
 
 				if (index !== -1) {
-					console.log('Found item in collection:', gameId);
-
 					const stats = item.querySelector('statistics');
 					if (stats) {
 						const ratings = stats.querySelector('ratings');
@@ -339,16 +337,6 @@ function formatCollectionData(collectionData) {
 }
 
 function updateTableWithData(data) {
-	console.log('Updating table with data:');
-	if (data.length > 0) {
-		const sample = data[0];
-		console.log('Sample game:', sample.objectname);
-		console.log('Rating:', sample.rating);
-		console.log('Average:', sample.average);
-		console.log('Weight:', sample.avgweight);
-		console.log('Rank:', sample.rank);
-	}
-
 	const config = config1;
 
 	const tbody = document.querySelector('#collectionTable tbody');
