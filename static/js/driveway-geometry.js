@@ -214,9 +214,19 @@
 	HOME_DROPS.forEach((d, i) => HOME_POINTS.push({ x: (i + 1) * 24, y: HOME_POINTS[HOME_POINTS.length - 1].y - d }));
 	Object.freeze(HOME_POINTS.map(Object.freeze));
 
+	const PRESETS = {
+		sedan: { label: 'midsize sedan', wheelbase: 111, tireDiameter: 26, frontOverhang: 38, rearOverhang: 42, frontHeight: 6.5, rearHeight: 11, clearance: 5.5 },
+		sports: { label: 'low sports car', wheelbase: 100, tireDiameter: 25, frontOverhang: 37, rearOverhang: 34, frontHeight: 4.5, rearHeight: 9, clearance: 4.5 },
+		compact: { label: 'compact hatchback', wheelbase: 104, tireDiameter: 25, frontOverhang: 34, rearOverhang: 30, frontHeight: 6.5, rearHeight: 12, clearance: 5.5 },
+		minivan: { label: 'minivan', wheelbase: 121, tireDiameter: 28, frontOverhang: 40, rearOverhang: 43, frontHeight: 7.5, rearHeight: 13, clearance: 6 },
+		suv: { label: 'crossover / suv', wheelbase: 112, tireDiameter: 29, frontOverhang: 37, rearOverhang: 40, frontHeight: 9, rearHeight: 15, clearance: 8 },
+		pickup: { label: 'full-size pickup', wheelbase: 145, tireDiameter: 32, frontOverhang: 38, rearOverhang: 52, frontHeight: 12, rearHeight: 20, clearance: 9.5 },
+	};
+
 	return {
 		RUN_OUT,
 		HOME_POINTS,
+		PRESETS,
 		buildGround,
 		heightAt,
 		slopeAt,
