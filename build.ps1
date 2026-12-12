@@ -58,8 +58,6 @@ function Assert-Command($Name, $Hint) {
     }
 }
 
-# True when Explorer started this script (double-click), in which case the
-# console window disappears the instant the script ends unless we hold it open.
 function Test-LaunchedFromExplorer {
     try {
         $parentId   = (Get-CimInstance Win32_Process -Filter "ProcessId=$PID" -ErrorAction Stop).ParentProcessId
@@ -71,10 +69,6 @@ function Test-LaunchedFromExplorer {
     }
 }
 
-# Native tools here (emacs, hugo) report progress on stderr. Under Windows
-# PowerShell 5.1, '2>&1' combined with $ErrorActionPreference = 'Stop' turns
-# each of those lines into a terminating error, so relax the preference for the
-# duration of the call and judge success by the exit code instead.
 function Invoke-Native($Exe, $Arguments, $Indent = '    ') {
     $previous = $ErrorActionPreference
     $ErrorActionPreference = 'Continue'
@@ -87,10 +81,6 @@ function Invoke-Native($Exe, $Arguments, $Indent = '    ') {
     return $LASTEXITCODE
 }
 
-# ox-hugo needs org, tomelr, and ox-hugo on the Emacs load-path. Doom installs
-# these under .local/straight/build-<emacs-version>/, and the version in that
-# directory name changes whenever Doom is rebuilt on a new Emacs. Discover the
-# directories rather than hard-coding a path, and fall back to .local/elpa/.
 function Get-OxHugoLoadPaths {
     $emacsDir = Join-Path $env:USERPROFILE '.emacs.d\.local'
     $packages = @('org', 'tomelr', 'ox-hugo')
@@ -101,7 +91,6 @@ function Get-OxHugoLoadPaths {
 
         $straight = Join-Path $emacsDir 'straight'
         if (Test-Path $straight) {
-            # Newest build-* directory first, so a rebuilt Doom wins.
             $candidates += Get-ChildItem -Path $straight -Directory -Filter 'build-*' |
                 Sort-Object Name -Descending |
                 ForEach-Object { Join-Path $_.FullName $pkg } |
@@ -136,10 +125,6 @@ function Invoke-OrgExport {
     $loadPaths = Get-OxHugoLoadPaths
     Write-Host "    ox-hugo: $($loadPaths[2])" -ForegroundColor DarkGray
 
-    # Pass the file with Emacs' own --visit flag rather than embedding it in a
-    # quoted elisp string. Windows PowerShell 5.1 strips double quotes from
-    # arguments to native commands, which would turn the quoted path into a
-    # bare symbol and fail with "Symbol's value as variable is void".
     $emacsArgs = @('--batch', '-Q')
     foreach ($p in $loadPaths) { $emacsArgs += @('-L', $p.Replace('\', '/')) }
     $emacsArgs += @(
@@ -211,9 +196,6 @@ finally {
     Pop-Location
 }
 
-# Double-clicking closes the window the moment the script ends, so hold it open
-# either way. From a terminal the output stays on screen already, so only wait
-# when explicitly asked.
 if ($launchedFromExplorer -or $Pause) {
     Write-Host ''
     try { Read-Host 'Press Enter to close' | Out-Null } catch { }

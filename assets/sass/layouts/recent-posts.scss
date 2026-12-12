@@ -1,5 +1,3 @@
-// Homepage "newest posts" list. Mirrors the post-group styles in the
-// theme's list.scss, which are scoped to the /posts page's #main.
 @use "../vars" as *;
 
 .recent-posts {
@@ -23,8 +21,6 @@
       padding-left: 2rem;
     }
 
-    // Touch screens get no hover highlight, so separate rows with a rule
-    // and give the titles the width the indent was using.
     @media screen and (max-width: $mobile-breakpoint) {
       margin-left: 0;
       padding-left: 0.5rem;

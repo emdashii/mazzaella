@@ -1,12 +1,7 @@
-// driveway-clearance.js - page wiring for the driveway clearance calculator.
-// The geometry lives in driveway-geometry.js; this file reads inputs, draws
-// the side view and the clearance chart, and keeps the share link current.
-
 (function () {
 	'use strict';
 	const G = window.DrivewayGeometry;
 
-	// Rough archetypes, not any specific model. Inches.
 	const PRESETS = {
 		sedan: { label: 'midsize sedan', wheelbase: 111, tireDiameter: 26, frontOverhang: 38, rearOverhang: 42, frontHeight: 6.5, rearHeight: 11, clearance: 5.5 },
 		sports: { label: 'low sports car', wheelbase: 100, tireDiameter: 25, frontOverhang: 37, rearOverhang: 34, frontHeight: 4.5, rearHeight: 9, clearance: 4.5 },
@@ -27,7 +22,6 @@
 	const $ = id => document.getElementById(id);
 	const fmt = (v, d = 1) => (Math.round(v * 10 ** d) / 10 ** d).toFixed(d);
 	const ft = inches => `${fmt(inches / 12)} ft`;
-	// aria-invalid="" means false, so set the word.
 	const markInvalid = (el, bad) => (bad ? el.setAttribute('aria-invalid', 'true') : el.removeAttribute('aria-invalid'));
 
 	const state = {
@@ -38,15 +32,11 @@
 		orientation: 'nose-in',
 		index: 0,
 		result: null,
-		// Set while the driveway table holds something that is not a profile.
 		profileError: null,
-		// Car centre to return to once an invalid edit is corrected.
 		resumeMid: null,
 		playing: false,
 		hover: null,
 	};
-
-	// ---------- inputs ----------
 
 	function readCar() {
 		const car = {};
@@ -109,15 +99,12 @@
 		return rows.map(([d, h]) => ({ x: d * 12, y: h }));
 	}
 
-	// ---------- share link ----------
-
 	function writeHash() {
 		const parts = [`car=${CAR_KEYS.map(k => state.car[k]).join(',')}`];
 		if (!samePoints(state.points, HOME_POINTS)) {
 			parts.push(`dw=${state.points.map(p => `${+fmt(p.x, 2)}:${+fmt(p.y, 2)}`).join(',')}`);
 		}
 		if (state.margin !== 1) parts.push(`m=${state.margin}`);
-		// Leave the address alone until something differs from the defaults.
 		const isDefault = parts.length === 1 && matchPreset(state.car) === 'sedan';
 		if (isDefault && !location.hash) return;
 		history.replaceState(null, '', isDefault ? location.pathname + location.search : `#${parts.join('&')}`);
@@ -143,8 +130,6 @@
 		return a.length === b.length && a.every((p, i) => Math.abs(p.x - b[i].x) < 0.01 && Math.abs(p.y - b[i].y) < 0.01);
 	}
 
-	// ---------- analysis ----------
-
 	function verdict(worst) {
 		if (worst.clearance < 0) return { kind: 'scrape', icon: '✕', word: 'scrapes' };
 		if (worst.clearance < state.margin) return { kind: 'tight', icon: '!', word: 'too close to call' };
@@ -161,9 +146,6 @@
 		return `${fmt(worst.clearance)} in to spare at the tightest spot (${worst.part}, ${place(worst.at)})`;
 	}
 
-	// Anything that stops the inputs on screen from describing one car on one
-	// driveway. Checked as a whole, so fixing one input never brings back an
-	// answer computed from another input's old value.
 	function inputProblem() {
 		const problems = G.validateCar(state.car);
 		for (const k of CAR_KEYS) markInvalid($(`dc-${k}`), problems.includes(k));
@@ -174,8 +156,6 @@
 		return state.profileError;
 	}
 
-	// No answer for these inputs: take the old one off the page and out of
-	// reach (results, drawing, playback, share link) until they are fixed.
 	function showError(message) {
 		if (state.result) state.resumeMid = currentSample().mid;
 		state.result = null;
@@ -242,8 +222,6 @@
 		const rows = Object.keys(ORIENT).map(o => {
 			const w = sweepFor(o).worst;
 			const v = verdict(w);
-			// Explicit roles keep the table's meaning when narrow screens
-			// lay the rows out as grids.
 			return `<tr class="dc-${v.kind}" role="row"><th scope="row" role="rowheader">${ORIENT[o].label}<span class="dc-sub">${ORIENT[o].note}</span></th>` +
 				`<td role="cell" class="dc-verdict"><span class="dc-badge" aria-hidden="true">${v.icon}</span> ${v.word}</td>` +
 				`<td role="cell" class="dc-detail">${describe(w)}</td>` +
@@ -253,7 +231,6 @@
 		$('dc-headline').textContent = headline(Object.fromEntries(Object.keys(ORIENT).map(o => [o, verdict(sweepFor(o).worst).kind])));
 	}
 
-	// One sentence that never says more than the two verdict rows do.
 	function headline(kind) {
 		const of = k => Object.keys(ORIENT).filter(o => kind[o] === k);
 		const [scrape, tight, clear] = ['scrape', 'tight', 'clear'].map(of);
@@ -281,8 +258,6 @@
 			`breakover about ${fmt(breakover)}°`;
 	}
 
-	// ---------- drawing ----------
-
 	function colors() {
 		const cs = getComputedStyle(document.body);
 		const v = name => cs.getPropertyValue(name).trim();
@@ -296,8 +271,6 @@
 			ground: v('--bg1'),
 			red: v('--red'),
 			yellow: v('--yellow'),
-			// Series hues: validated pairs for each scheme (blue-600/orange-600
-			// on paper, blue-400/orange-400 on base-900).
 			'nose-in': dark ? '#4385BE' : '#205EA6',
 			'tail-in': dark ? '#DA702C' : '#BC5215',
 		};
@@ -316,9 +289,6 @@
 		return { ctx, w, h };
 	}
 
-	// Silhouette in the nose-in car frame, as (distance back from the front
-	// bumper, height). Only the underside is to the user's numbers; the upper
-	// body is decoration.
 	function silhouette(car) {
 		const T = car.rearOverhang + car.wheelbase + car.frontOverhang;
 		const top = Math.max(50, car.tireDiameter * 1.9);
@@ -340,7 +310,6 @@
 		const sample = currentSample();
 		const p = G.pose(ground, car, o, sample.x);
 
-		// Follow the car at true scale: the car spans about 70% of the width.
 		const T = car.rearOverhang + car.wheelbase + car.frontOverhang;
 		const scale = Math.min((w * 0.7) / T, h / 90);
 		const cx = sample.mid;
@@ -352,7 +321,6 @@
 
 		ctx.clearRect(0, 0, w, h);
 
-		// Grid every foot.
 		ctx.strokeStyle = col.grid;
 		ctx.lineWidth = 1;
 		ctx.beginPath();
@@ -368,7 +336,6 @@
 		}
 		ctx.stroke();
 
-		// Ground.
 		const gpts = ground.pts.filter((q, i, a) => (a[i + 1] ? a[i + 1].x >= xMin : true) && (a[i - 1] ? a[i - 1].x <= xMax : true));
 		ctx.beginPath();
 		gpts.forEach((q, i) => (i ? ctx.lineTo(X(q.x), Y(q.y)) : ctx.moveTo(X(q.x), Y(q.y))));
@@ -383,7 +350,6 @@
 		ctx.lineWidth = 2;
 		ctx.stroke();
 
-		// Street edge and last measured point.
 		ctx.fillStyle = col.fg2;
 		ctx.font = '12px sans-serif';
 		ctx.textAlign = 'center';
@@ -394,7 +360,6 @@
 			ctx.fillText(label, X(x), yy + 22);
 		}
 
-		// Body. Map nose-in frame (d back from front bumper) to the pose frame.
 		const toFrame = d => (o === 'nose-in' ? car.wheelbase + car.frontOverhang - d : d - car.frontOverhang);
 		const body = silhouette(car).map(q => p.toWorld(toFrame(q.d), q.h));
 		const under = p.underside;
@@ -411,14 +376,12 @@
 		ctx.lineWidth = 1;
 		ctx.stroke();
 
-		// Underside, the part that matters.
 		ctx.beginPath();
 		under.forEach((q, i) => (i ? ctx.lineTo(X(q.x), Y(q.y)) : ctx.moveTo(X(q.x), Y(q.y))));
 		ctx.strokeStyle = series;
 		ctx.lineWidth = 3;
 		ctx.stroke();
 
-		// Tires.
 		for (const wc of [p.trailing, p.leading]) {
 			ctx.beginPath();
 			ctx.arc(X(wc.x), Y(wc.y), p.r * scale, 0, Math.PI * 2);
@@ -433,7 +396,6 @@
 			ctx.fill();
 		}
 
-		// Tightest point right now.
 		const m = p.min;
 		const gy = G.heightAt(ground, m.x);
 		const v = verdict(m);
@@ -448,7 +410,6 @@
 		ctx.arc(X(m.x), Y(Math.min(m.y, gy)), 4, 0, Math.PI * 2);
 		ctx.fillStyle = mark;
 		ctx.fill();
-		// Caption in the corner, so it never collides with the drawing.
 		const label = m.clearance < 0 ? `tightest now: ${m.part}, ${fmt(-m.clearance)} in into the ground` : `tightest now: ${m.part}, ${fmt(m.clearance)} in`;
 		ctx.font = '13px sans-serif';
 		ctx.textAlign = 'left';
@@ -458,7 +419,6 @@
 		ctx.fillStyle = col.fg;
 		ctx.fillText(label, 10, 20);
 
-		// Scale bar.
 		ctx.fillStyle = col.fg2;
 		ctx.fillRect(12, h - 14, 12 * scale, 2);
 		ctx.textAlign = 'left';
@@ -468,7 +428,6 @@
 		$('dc-position-label').textContent = `car centre ${place(sample.mid)}. ${label}.`;
 	}
 
-	// Clearance chart: x = where the car's centre is, y = smallest gap.
 	function chartLayout(w, h) {
 		const res = state.result;
 		const all = Object.keys(ORIENT).flatMap(o => sweepFor(o).samples);
@@ -506,7 +465,6 @@
 		ctx.clearRect(0, 0, w, h);
 		ctx.font = '12px sans-serif';
 
-		// Margin band and contact line.
 		ctx.fillStyle = col.yellow;
 		ctx.globalAlpha = 0.12;
 		ctx.fillRect(L.pad.l, L.Y(state.margin), w - L.pad.l - L.pad.r, L.Y(0) - L.Y(state.margin));
@@ -514,7 +472,6 @@
 		ctx.fillRect(L.pad.l, L.Y(0), w - L.pad.l - L.pad.r, L.Y(L.yLo) - L.Y(0));
 		ctx.globalAlpha = 1;
 
-		// Axes and grid.
 		ctx.strokeStyle = col.grid;
 		ctx.lineWidth = 1;
 		ctx.fillStyle = col.fg2;
@@ -540,7 +497,6 @@
 		ctx.lineTo(w - L.pad.r, Math.round(L.Y(0)) + 0.5);
 		ctx.stroke();
 
-		// Series: nose first solid, tail first dashed, so identity is not colour alone.
 		for (const o of Object.keys(ORIENT)) {
 			ctx.beginPath();
 			sweepFor(o).samples.forEach((s, i) => (i ? ctx.lineTo(L.X(s.mid), L.Y(s.clearance)) : ctx.moveTo(L.X(s.mid), L.Y(s.clearance))));
@@ -551,7 +507,6 @@
 			ctx.setLineDash([]);
 		}
 
-		// Current position.
 		const s = currentSample();
 		ctx.strokeStyle = col.fg4;
 		ctx.beginPath();
@@ -566,7 +521,6 @@
 		ctx.lineWidth = 2;
 		ctx.stroke();
 
-		// Hover readout.
 		const tip = $('dc-tip');
 		if (state.hover === null) {
 			tip.hidden = true;
@@ -595,8 +549,6 @@
 		drawScene();
 		drawChart();
 	}
-
-	// ---------- controls ----------
 
 	function syncSlider() {
 		const slider = $('dc-position');
@@ -630,7 +582,6 @@
 		btn.textContent = 'pause';
 		const step = () => {
 			if (!state.playing) return;
-			// Read the length each frame: editing the car mid-drive changes it.
 			const n = count();
 			state.index = Math.min(n - 1, state.index + 2);
 			syncSlider();
@@ -668,7 +619,6 @@
 
 		$('dc-margin').value = state.margin;
 		$('dc-margin').addEventListener('input', e => {
-			// NaN (blank or negative) is an input problem, not "keep the last one".
 			const m = parseFloat(e.target.value);
 			state.margin = Number.isFinite(m) && m >= 0 ? m : NaN;
 			recompute();
@@ -700,7 +650,6 @@
 			drawChart();
 		});
 		chart.addEventListener('click', e => {
-			// Jump to the nearer of the two lines at that spot.
 			const { x, y } = chartX(e);
 			const o = Object.keys(ORIENT).reduce((best, k) =>
 				Math.abs(sweepFor(k).samples[nearestIndex(k, x)].clearance - y) < Math.abs(sweepFor(best).samples[nearestIndex(best, x)].clearance - y) ? k : best,
@@ -711,9 +660,7 @@
 			draw();
 		});
 
-		// Driveway table.
 		$('dc-mode').value = state.mode;
-		// Switching units redraws the table from the last profile that worked.
 		$('dc-mode').addEventListener('change', e => {
 			state.mode = e.target.value;
 			state.profileError = null;
@@ -736,14 +683,12 @@
 		$('dc-profile-body').addEventListener('click', e => {
 			const b = e.target.closest('.dc-remove');
 			if (!b) return;
-			// Keep at least two driveway points (slope rows are one fewer than points).
 			const rows = $('dc-profile-body').rows.length;
 			if (rows - 1 + (state.mode === 'slopes' ? 1 : 0) < 2) return;
 			b.closest('tr').remove();
 			if (profileEdited()) renderProfileTable();
 		});
 		$('dc-add-row').addEventListener('click', () => {
-			// Leave a half-typed table alone; add a blank row to it.
 			if (state.profileError) {
 				appendProfileRow(['', '']);
 				profileEdited();
@@ -751,7 +696,6 @@
 			}
 			const last = state.points[state.points.length - 1];
 			const prev = state.points[state.points.length - 2];
-			// Continue the last slope for another 12 inches of run.
 			const slope = (last.y - prev.y) / (last.x - prev.x);
 			state.points.push({ x: last.x + 12, y: last.y + 12 * slope });
 			renderProfileTable();

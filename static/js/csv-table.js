@@ -1,11 +1,9 @@
-// CSV Parser implementation
 const CSV = {
 	parse: function (str, opts = {}) {
 		const delimiter = opts.delimiter || ',';
 		const rows = str.split(/\r?\n/);
 		const data = [];
 
-		// Parse a line respecting quotes
 		function parseLine(line) {
 			const values = [];
 			let value = '';
@@ -16,9 +14,8 @@ const CSV = {
 
 				if (char === '"') {
 					if (insideQuotes && line[i + 1] === '"') {
-						// Handle escaped quotes
 						value += '"';
-						i++; // Skip next quote
+						i++;
 					} else {
 						insideQuotes = !insideQuotes;
 					}
@@ -29,16 +26,14 @@ const CSV = {
 					value += char;
 				}
 			}
-			values.push(value.trim()); // Push the last value
+			values.push(value.trim());
 			return values;
 		}
 
-		// Parse headers
 		const headers = parseLine(rows[0]);
 
-		// Parse data rows
 		for (let i = 1; i < rows.length; i++) {
-			if (!rows[i].trim()) continue; // Skip empty lines
+			if (!rows[i].trim()) continue;
 
 			const values = parseLine(rows[i]);
 			const row = {};
@@ -46,12 +41,10 @@ const CSV = {
 			headers.forEach((header, index) => {
 				let value = values[index] || '';
 
-				// Remove surrounding quotes if they exist
 				if (value.startsWith('"') && value.endsWith('"')) {
 					value = value.slice(1, -1);
 				}
 
-				// Convert to number if possible and requested
 				if (opts.dynamicTyping && !isNaN(value) && value.trim() !== '') {
 					value = Number(value);
 				}
@@ -69,7 +62,6 @@ const CSV = {
 	},
 };
 
-// Function to initialize the table
 async function initializeTable(config) {
 	try {
 		const response = await fetch(config.file);
@@ -77,7 +69,6 @@ async function initializeTable(config) {
 		const csvText = await response.text();
 		const data = CSV.parse(csvText, { dynamicTyping: true }).data;
 
-		// Initialize headers
 		const headerRow = document.querySelector('#collectionTable thead tr');
 		Object.entries(config.columns).forEach(([key, colConfig]) => {
 			const th = document.createElement('th');
@@ -89,7 +80,6 @@ async function initializeTable(config) {
 			headerRow.appendChild(th);
 		});
 
-		// Initialize column toggles
 		const toggleContainer = document.getElementById('columnToggle');
 		Object.entries(config.columns).forEach(([key, colConfig]) => {
 			const label = document.createElement('label');
@@ -103,10 +93,8 @@ async function initializeTable(config) {
 			toggleContainer.appendChild(label);
 		});
 
-		// Populate table
 		renderTableData(data, config.columns);
 
-		// Add sort listeners
 		document.querySelectorAll('#collectionTable th').forEach(th => {
 			th.addEventListener('click', () => sortTable(th.dataset.column));
 		});
@@ -117,7 +105,6 @@ async function initializeTable(config) {
 	}
 }
 
-// Function to render table data
 function renderTableData(data, columnConfig) {
 	const tbody = document.querySelector('#collectionTable tbody');
 	tbody.innerHTML = '';
@@ -136,7 +123,6 @@ function renderTableData(data, columnConfig) {
 	});
 }
 
-// Function to toggle column visibility
 function toggleColumn(column, config) {
 	config.columns[column].visible = !config.columns[column].visible;
 	const idx = [...document.querySelectorAll('#collectionTable th')].findIndex(th => th.dataset.column === column);
@@ -150,7 +136,6 @@ function toggleColumn(column, config) {
 	}
 }
 
-// Function to format cell data
 function formatCellData(value, column) {
 	if (value === null || value === undefined || value === '') return '';
 
@@ -167,37 +152,16 @@ function formatCellData(value, column) {
 	}
 }
 
-// // Function to render table data
-// function renderTableData(data, columnConfig) {
-// 	const tbody = document.querySelector('#collectionTable tbody');
-// 	tbody.innerHTML = '';
-
-// 	data.forEach(row => {
-// 		const tr = document.createElement('tr');
-// 		Object.entries(columnConfig).forEach(([key, config]) => {
-// 			if (config.visible) {
-// 				const td = document.createElement('td');
-// 				td.textContent = formatCellData(row[key], key);
-// 				tr.appendChild(td);
-// 			}
-// 		});
-// 		tbody.appendChild(tr);
-// 	});
-// }
-
-// Function to sort table
 function sortTable(column) {
 	const table = document.getElementById('collectionTable');
 	const th = table.querySelector(`th[data-column="${column}"]`);
 	const isAsc = !th.classList.contains('sort-asc');
 
-	// Update sort indicators
 	table.querySelectorAll('th').forEach(header => {
 		header.classList.remove('sort-asc', 'sort-desc');
 	});
 	th.classList.add(isAsc ? 'sort-asc' : 'sort-desc');
 
-	// Get and sort rows
 	const rows = Array.from(table.querySelectorAll('tbody tr'));
 	const idx = [...table.querySelectorAll('th')].findIndex(header => header.dataset.column === column);
 
@@ -218,7 +182,6 @@ function sortTable(column) {
 			: Number(bVal) - Number(aVal);
 	});
 
-	// Reorder rows
 	const tbody = table.querySelector('tbody');
 	rows.forEach(row => tbody.appendChild(row));
 }

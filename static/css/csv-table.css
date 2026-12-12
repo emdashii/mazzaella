@@ -115,7 +115,6 @@
 	}
 }
 
-/* General layout and container styling */
 .plays-table-wrapper {
 	margin: 1rem 0;
 }
@@ -128,7 +127,6 @@
 	align-items: center;
 }
 
-/* Year filter dropdown styling */
 .plays-controls label {
 	display: inline-flex;
 	align-items: center;
@@ -157,7 +155,6 @@
 	transition: all 0.2s;
 }
 
-/* We'll use a custom select wrapper to add the arrow */
 .plays-controls .select-wrapper {
 	position: relative;
 	display: inline-block;
@@ -188,7 +185,6 @@
 	border-color: var(--fg1);
 }
 
-/* Refresh button styling */
 .plays-controls button {
 	background: var(--bg1);
 	color: var(--fg);
@@ -218,7 +214,6 @@
 	outline-offset: 2px;
 }
 
-/* Summary statistics styling */
 .plays-summary {
 	display: flex;
 	flex-wrap: wrap;

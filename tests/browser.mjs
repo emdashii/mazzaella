@@ -1,8 +1,3 @@
-// Headless Chromium for page tests, driven over the DevTools protocol with no
-// npm dependencies. buildSite() renders the Hugo site into a temp folder;
-// openBrowser() serves that folder to the page by intercepting requests to
-// http://site.test/, so no web server runs. Requests anywhere else fail,
-// which keeps the tests offline (no analytics, no comments widget).
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -18,7 +13,6 @@ function onPath(names) {
 	return null;
 }
 
-// Why a browser test cannot run here, or null when it can.
 export function missingTools() {
 	if (!findChromium()) return 'no Chromium found (set CHROMIUM to its path)';
 	if (!onPath(['hugo'])) return 'hugo is not on PATH';
@@ -119,7 +113,6 @@ export async function openBrowser(siteDir) {
 		async viewport(width, height) {
 			await page('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 600 });
 		},
-		// Always a fresh load, even when only the #hash differs.
 		async goto(path) {
 			for (const url of ['about:blank', ORIGIN + path]) {
 				const loaded = waitFor('Page.loadEventFired');
@@ -127,7 +120,6 @@ export async function openBrowser(siteDir) {
 				await loaded;
 			}
 		},
-		// Runs fn(...args) in the page and returns its (JSON) result.
 		async run(fn, ...args) {
 			const r = await page('Runtime.evaluate', { expression: `(${fn})(...${JSON.stringify(args)})`, awaitPromise: true, returnByValue: true });
 			if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text);
@@ -139,7 +131,6 @@ export async function openBrowser(siteDir) {
 			if (key === 'Enter') await page('Input.dispatchKeyEvent', { type: 'char', text: '\r', ...base });
 			await page('Input.dispatchKeyEvent', { type: 'keyUp', ...base });
 		},
-		// Types into the focused element as a person would, firing input events.
 		async type(text) {
 			await page('Input.insertText', { text });
 		},
@@ -152,7 +143,6 @@ export async function openBrowser(siteDir) {
 			return Buffer.from(data, 'base64');
 		},
 		async close() {
-			// The reply may never arrive: the browser exits instead.
 			send('Browser.close').catch(() => {});
 			await Promise.race([exited, new Promise(r => setTimeout(r, 5000))]);
 			if (proc.exitCode === null) proc.kill('SIGKILL');
