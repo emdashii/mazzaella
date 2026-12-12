@@ -191,6 +191,7 @@ test('pose minimum matches a dense check of the underside on bumpy profiles', ()
 
 test("one-inch travel steps match tenth-inch steps for every preset on Elliott's driveway", () => {
 	for (const [name, c] of Object.entries(G.PRESETS)) {
+		assert.deepEqual(G.validateCar(c), [], name);
 		const coarse = G.analyze(G.HOME_POINTS, c, 1);
 		const fine = G.analyze(G.HOME_POINTS, c, 0.1);
 		for (const o of ['nose-in', 'tail-in']) {
