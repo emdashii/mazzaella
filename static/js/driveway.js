@@ -86,168 +86,24 @@ class DrivewayCalculator {
 		};
 	}
 
-	angleToSlope(theta, degOrRad) {
-		if (degOrRad === 'deg') {
-			return Math.tan((theta * Math.PI) / 180);
-		} else {
-			return Math.tan(theta);
-		}
-	}
-	circle(theta, r, x, y) {
-		if (theta === 0) {
-			return { x: x, y: y };
-		}
-		if (y === null) {
-			const t2 = theta * theta;
-			const r2 = r * r;
-			const discriminant = t2 * (r2 * t2 - r2 + 2 * r * theta * x - t2 * x * x);
-			if (discriminant < 0) {
-				return { x: x, y: 0 };
-			}
-			const y1 = (-Math.sqrt(discriminant) - r * t2) / t2;
-			return { x: x, y: y1 };
-		}
-		if (x === null) {
-			const t4 = theta * theta * theta * theta;
-			const discriminant = -t4 * y * (2 * r + y);
-			if (discriminant < 0) {
-				return { x: 0, y: y };
-			}
-			const x1 = (r * theta - Math.sqrt(discriminant)) / (theta * theta);
-			const x2 = (r * theta + Math.sqrt(discriminant)) / (theta * theta);
-			return { x: x1 > x2 ? x1 : x2, y: y };
-		}
-		return { x: x, y: y };
-	}
-
-	calculateHorizontalCircleEdge(radius, m) {
-		if (m === 0) {
-			console.log('m is 0');
-			return null;
-		}
-		return radius / m;
-	}
-
-	findPerpendicularPoint(m, r, h, k) {
-
-		const x_foot = (h + m * k) / (1 + m * m);
-		const y_foot = (m * (h + m * k)) / (1 + m * m);
-
-		const dx_to_foot = x_foot - h;
-		const dy_to_foot = y_foot - k;
-
-		const dist_to_foot = Math.sqrt(dx_to_foot * dx_to_foot + dy_to_foot * dy_to_foot);
-
-		const unit_x = dx_to_foot / dist_to_foot;
-		const unit_y = dy_to_foot / dist_to_foot;
-
-		const x = h + r * unit_x;
-		const y = k + r * unit_y;
-
-		return { x: x, y: y };
-	}
-	calculatePerpendicularLine(originalPoint, originalSlope, newPoint) {
-		const [x1, y1] = originalPoint;
-		const [x2, y2] = newPoint;
-
-		if (originalSlope === 0) {
-			return {
-				perpendicularSlope: Infinity,
-				perpendicularYIntercept: null,
-				perpendicularEquation: `x = ${x2}`,
-				intersection: { x: x2, y: y2 },
-			};
-		}
-
-		if (!isFinite(originalSlope)) {
-			return {
-				perpendicularSlope: 0,
-				perpendicularYIntercept: y2,
-				perpendicularEquation: `y = ${y2}`,
-				intersection: { x: x1, y: y2 },
-			};
-		}
-
-		const perpSlope = -1 / originalSlope;
-
-		const perpYIntercept = y2 - perpSlope * x2;
-
-		const origYIntercept = y1 - originalSlope * x1;
-
-		const intersectionX = (perpYIntercept - origYIntercept) / (originalSlope - perpSlope);
-		const intersectionY = originalSlope * intersectionX + origYIntercept;
-
-		return {
-			perpendicularSlope: perpSlope,
-			perpendicularYIntercept: perpYIntercept,
-			perpendicularEquation: `y = ${perpSlope}x + ${perpYIntercept}`,
-			intersection: { x: intersectionX, y: intersectionY },
-		};
+	curve(angle, radius) {
+		const hillAngle = (angle * Math.PI) / 180;
+		const rightX = radius * Math.tan(hillAngle / 2);
+		return { hillAngle, leftX: -rightX * Math.cos(hillAngle), rightX };
 	}
 
 	groundHeight(x, angle, radius) {
-		const angleRad = (angle * Math.PI) / 180;
-
-		if (radius === 0) {
-			if (x >= 0) {
-				return 0;
-			} else {
-				return x * Math.tan(angleRad);
-			}
-		}
-
-		const m = this.angleToSlope((180 - angle) / 2, 'deg');
-		const m1 = Math.tan(angleRad);
-
-		const h = radius / m;
-		const k = -radius;
-
-		const rightTangentX = h;
-
-		const info = this.calculatePerpendicularLine([0, 0], m1, [h, k]);
-
-		const leftTangentX = info.intersection.x;
-
-		if (x >= rightTangentX) {
-			return 0;
-		} else if (x <= leftTangentX) {
-			return x * Math.tan(angleRad);
-		} else {
-			const underSqrt = radius * radius - (x - h) * (x - h);
-			if (underSqrt < 0) return x * Math.tan(angleRad);
-			return k + Math.sqrt(underSqrt);
-		}
+		const { hillAngle, leftX, rightX } = this.curve(angle, radius);
+		if (x >= rightX) return 0;
+		if (x <= leftX) return x * Math.tan(hillAngle);
+		return Math.sqrt(radius * radius - (x - rightX) * (x - rightX)) - radius;
 	}
+
 	getGroundSlope(x, angle, radius) {
-		const angleRad = (angle * Math.PI) / 180;
-		const m = this.angleToSlope((180 - angle) / 2, 'deg');
-
-		if (radius === 0) {
-			if (x < 0) {
-				return angleRad;
-			}
-			return 0;
-		} else {
-			const centerX = radius / m;
-			const centerY = -radius;
-
-			const rightEdge = this.calculateHorizontalCircleEdge(radius, m);
-			const leftEdge = this.calculatePerpendicularLine([centerX, centerY], Math.tan(angleRad), [0, 0]);
-
-			if (x >= rightEdge) {
-				return 0;
-			} else if (x <= leftEdge.intersection.x) {
-				return angleRad;
-			} else {
-				const y = this.circle(m, radius, x, null).y;
-				const dx = x - centerX;
-				const dy = y - centerY;
-				if (Math.abs(dy) < 0.001) {
-					return Math.PI / 2;
-				}
-				return Math.atan(-dx / dy);
-			}
-		}
+		const { hillAngle, leftX, rightX } = this.curve(angle, radius);
+		if (x >= rightX) return 0;
+		if (x <= leftX) return hillAngle;
+		return Math.asin((rightX - x) / radius);
 	}
 
 	getWheelCenter(x, angle, radius) {
@@ -401,21 +257,15 @@ class DrivewayCalculator {
 		this.ctx.stroke();
 
 		if (radius > 0) {
-			const angleRad = (angle * Math.PI) / 180;
-			const m = this.angleToSlope((180 - angle) / 2, 'deg');
-
-			const m1 = Math.tan(angleRad);
-
-			const h = radius / m;
-			const k = -radius;
+			const { hillAngle, leftX, rightX } = this.curve(angle, radius);
 
 			this.ctx.strokeStyle = '#878580';
 			this.ctx.lineWidth = 1;
 			this.ctx.setLineDash([3, 3]);
 			this.ctx.beginPath();
 			this.ctx.arc(
-				this.offsetX + h * this.scale,
-				this.offsetY - k * this.scale,
+				this.offsetX + rightX * this.scale,
+				this.offsetY + radius * this.scale,
 				radius * this.scale,
 				0,
 				2 * Math.PI,
@@ -424,17 +274,14 @@ class DrivewayCalculator {
 			this.ctx.setLineDash([]);
 
 			this.ctx.fillStyle = '#AF3029';
-			const tangentPoint1 = this.calculateHorizontalCircleEdge(radius, m);
 			this.ctx.beginPath();
-			this.ctx.arc(this.offsetX + tangentPoint1 * this.scale, this.offsetY, 3, 0, 2 * Math.PI);
+			this.ctx.arc(this.offsetX + rightX * this.scale, this.offsetY, 3, 0, 2 * Math.PI);
 			this.ctx.fill();
-
-			const angleCircleEdge = this.calculatePerpendicularLine([0, 0], m1, [h, k]);
 
 			this.ctx.beginPath();
 			this.ctx.arc(
-				this.offsetX + angleCircleEdge.intersection.x * this.scale,
-				this.offsetY - angleCircleEdge.intersection.y * this.scale,
+				this.offsetX + leftX * this.scale,
+				this.offsetY - leftX * Math.tan(hillAngle) * this.scale,
 				3,
 				0,
 				2 * Math.PI,
