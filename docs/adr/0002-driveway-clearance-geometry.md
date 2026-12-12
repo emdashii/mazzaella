@@ -16,4 +16,4 @@ The post at `/posts/driveway-clearance/` explains the model in its "how it works
 - **The road height uses the upper root.** A vertical line crosses the circle twice, and the road is the top of the circle.
 - **The slope on the arc is asin((rightX − x) / R)**, where `rightX` is also the x of the circle's centre. It runs from a at the hill end to 0 at the flat end.
 - **Known approximation.** `carBodyHeight()` spreads the axle line evenly between the two tire contact points, not between the wheel centres. On a slope the wheel centres sit slightly downhill of the contacts, so this error only makes the clearance read slightly low, and the page can report a scrape that does not happen. `/posts/driveway-clearance/` does not have this error.
-- **Clearance is sampled.** `calculate()` checks 51 points along the wheelbase, up to 4 inches apart. It can miss a scrape of a few hundredths of an inch between two of them.
+- **Clearance is sampled.** `calculate()` checks 51 points along the wheelbase, up to 4 inches apart. It can miss a scrape of up to about a tenth of an inch between two of them.
