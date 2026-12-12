@@ -190,15 +190,8 @@ test('pose minimum matches a dense check of the underside on bumpy profiles', ()
 });
 
 test("one-inch travel steps match tenth-inch steps for every preset on Elliott's driveway", () => {
-	const cars = {
-		sedan: { wheelbase: 111, tireDiameter: 26, frontOverhang: 38, rearOverhang: 42, frontHeight: 6.5, rearHeight: 11, clearance: 5.5 },
-		sports: { wheelbase: 100, tireDiameter: 25, frontOverhang: 37, rearOverhang: 34, frontHeight: 4.5, rearHeight: 9, clearance: 4.5 },
-		compact: { wheelbase: 104, tireDiameter: 25, frontOverhang: 34, rearOverhang: 30, frontHeight: 6.5, rearHeight: 12, clearance: 5.5 },
-		minivan: { wheelbase: 121, tireDiameter: 28, frontOverhang: 40, rearOverhang: 43, frontHeight: 7.5, rearHeight: 13, clearance: 6 },
-		suv: { wheelbase: 112, tireDiameter: 29, frontOverhang: 37, rearOverhang: 40, frontHeight: 9, rearHeight: 15, clearance: 8 },
-		pickup: { wheelbase: 145, tireDiameter: 32, frontOverhang: 38, rearOverhang: 52, frontHeight: 12, rearHeight: 20, clearance: 9.5 },
-	};
-	for (const [name, c] of Object.entries(cars)) {
+	for (const [name, c] of Object.entries(G.PRESETS)) {
+		assert.deepEqual(G.validateCar(c), [], name);
 		const coarse = G.analyze(G.HOME_POINTS, c, 1);
 		const fine = G.analyze(G.HOME_POINTS, c, 0.1);
 		for (const o of ['nose-in', 'tail-in']) {
