@@ -18,6 +18,17 @@ test('a wheel on the curve uses the slope of the road under it', () => {
 	}
 });
 
+test('the road has no step where the curve meets the hill or the flat', () => {
+	const calculator = new DrivewayCalculator();
+	for (const [angle, radius] of [[5, 900], [13, 100], [25, 200], [50, 400]]) {
+		const steepest = Math.tan((angle * Math.PI) / 180);
+		for (let x = -radius; x < radius; x += 0.1) {
+			const rise = calculator.groundHeight(x + 0.1, angle, radius) - calculator.groundHeight(x, angle, radius);
+			assert.ok(rise > -1e-9 && rise < 0.1 * steepest + 1e-9, `${angle}° hill, ${radius} in radius: ${rise} in step at x ${x}`);
+		}
+	}
+});
+
 test('a car that clears the curve is not reported as scraping', () => {
 	const calculator = new DrivewayCalculator();
 	const shown = {};
