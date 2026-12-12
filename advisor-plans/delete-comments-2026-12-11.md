@@ -10,10 +10,10 @@ Scanned: every tracked `.js`, `.mjs`, `.css`, `.scss`, `.html` (Hugo templates, 
 
 | Category | Comments | Lines | Action |
 |---|---:|---:|---|
-| Tautology | 349 | 380 | Deleted |
+| Tautology | 348 | 376 | Deleted |
 | Excuse | 9 | 14 | Deleted; issues #2 to #6 |
 | Stale | 9 | 27 | Deleted |
-| Decision Record | 71 | 136 | 63 moved to ADRs 0001 to 0006; 8 already recorded in the post or build.ps1's help |
+| Decision Record | 72 | 140 | 64 moved to ADRs 0001 to 0006; 8 already recorded in the post or build.ps1's help |
 | **Total** | **438** | **557** | |
 
 A "comment" here is a run of consecutive own-line comments, or one trailing comment. The ratchet counts lines.
@@ -67,7 +67,7 @@ There are no lint or type directives, shebangs, or license headers in scope.
 | `layouts/_default/list.html:15` | Decision Record | moved to ADR | [ADR 0005](../docs/adr/0005-site-templates-theme-overrides-and-analytics.md) | https |
 | `layouts/_default/list.html:16` | Decision Record | moved to ADR | [ADR 0005](../docs/adr/0005-site-templates-theme-overrides-and-analytics.md) | dark theme |
 | `layouts/_default/list.html:17` | Decision Record | moved to ADR | [ADR 0005](../docs/adr/0005-site-templates-theme-overrides-and-analytics.md) | no ads |
-| `layouts/_markup/render-link.html:9` | Tautology | deleted | kept the empty `{{- /**/ -}}` action | chomp trailing newline |
+| `layouts/_markup/render-link.html:9` | Tautology | deleted | kept the empty `{{- /**/ -}}` action; see ADR 0005 | chomp trailing newline |
 | `static/css/csv-table.css:118` | Tautology | deleted |  | General layout and container styling |
 | `static/css/csv-table.css:131` | Tautology | deleted |  | Year filter dropdown styling |
 | `static/css/csv-table.css:160` | Tautology | deleted |  | We'll use a custom select wrapper to add the arrow |
@@ -345,7 +345,7 @@ There are no lint or type directives, shebangs, or license headers in scope.
 | `static/js/driveway.js:255-258` | Stale | deleted |  | Left tangent point (where circle meets the slope line) Solve for intersection of circle… |
 | `static/js/driveway.js:264` | Tautology | deleted |  | On flat road |
 | `static/js/driveway.js:267` | Tautology | deleted |  | On sloped section |
-| `static/js/driveway.js:270-273` | Tautology | deleted |  | On circular arc - solve circle equation for y (x - h)² + (y - k)² = r² y = k ± sqrt(r² … |
+| `static/js/driveway.js:270-273` | Decision Record | moved to ADR | [ADR 0002](../docs/adr/0002-driveway-clearance-geometry.md) | On circular arc - solve circle equation for y (x - h)² + (y - k)² = r² y = k ± sqrt(r² … |
 | `static/js/driveway.js:275` | Excuse | deleted; issue filed | [#5](https://github.com/emdashii/mazzaella/issues/5) | Shouldn't happen in valid range |
 | `static/js/driveway.js:279` | Tautology | deleted |  | Get ground slope at given x position (in radians) |
 | `static/js/driveway.js:285` | Tautology | deleted |  | Sharp corner |

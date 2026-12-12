@@ -10,4 +10,7 @@ The post at `/posts/driveway-clearance/` explains the model in its "how it works
 
 ## Old calculator
 
-`static/js/driveway.js` drives the older page at `/posts/driveway-calculator/`. It models one slope, a circular transition, and a flat road. In its frame, positive x is on the flat road and negative x is down the slope. Because the arc is always below the road and down-slope of the origin, `circle()` keeps the negative y root and the larger x root.
+`static/js/driveway.js` drives the older page at `/posts/driveway-calculator/`. It models one slope, a circular transition, and a flat road. In its frame, positive x is on the flat road and negative x is down the slope. The transition is an arc of a circle whose centre is below the road, and it spans the origin: for a 13° hill and a 100 in radius, it runs from x = −11.1 to x = 11.4.
+
+- **The road height uses the upper root.** A vertical line crosses the circle twice, and the road is the top of the circle. `groundHeight()` therefore takes `k + sqrt(…)`, where `k` is the height of the centre.
+- **`circle()` does not choose the road.** When it solves for y, it returns the lower root, which is the far side of the circle. When it solves for x, it returns the larger root, but nothing calls it that way. At the angles that the page offers (5° to 50°), its only caller, `getGroundSlope()`, never reaches it. That function's left edge is past its right edge, so it returns the full hill angle everywhere on the arc. Issue #5 tracks this.

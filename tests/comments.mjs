@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { extname, join, resolve } from 'node:path';
 import { parse } from 'acorn';
 
@@ -12,11 +12,12 @@ const SKIPPED_DIRS = ['content/', 'themes/', 'public/', 'resources/', 'node_modu
 const TOOL_DIRECTIVE =
 	/^\s*(?:eslint[\s-]|@ts-|global\s|jshint|istanbul\s|c8\s|v8\s|prettier-ignore|stylelint-|#?region\b|#?endregion\b|[#@]\s*sourceMappingURL|@license|@preserve|!)/;
 
-export function sourceFiles() {
-	return execFileSync('git', ['ls-files', '-z'], { cwd: ROOT, encoding: 'utf8' })
-		.split('\0')
+export function sourceFiles(root = ROOT) {
+	const listed = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], { cwd: root, encoding: 'utf8' });
+	return [...new Set(listed.split('\0'))]
 		.filter(f => f && SCANNED.has(extname(f)) && !f.endsWith('.min.js'))
-		.filter(f => !SKIPPED_DIRS.some(d => f.startsWith(d)));
+		.filter(f => !SKIPPED_DIRS.some(d => f.startsWith(d)))
+		.filter(f => existsSync(join(root, f)));
 }
 
 function lineAt(text, offset) {
@@ -29,21 +30,31 @@ function span(text, start, end, body) {
 	return { start, end, line: lineAt(text, start), endLine: lineAt(text, end), body };
 }
 
+const DECLARATION = /Declaration$|^(?:MethodDefinition|PropertyDefinition|Property)$/;
+
+function declarationStarts(node, starts = new Set()) {
+	if (DECLARATION.test(node.type)) starts.add(node.start);
+	for (const value of Object.values(node)) {
+		for (const child of Array.isArray(value) ? value : [value]) {
+			if (typeof child?.type === 'string') declarationStarts(child, starts);
+		}
+	}
+	return starts;
+}
+
 function jsComments(text) {
 	const found = [];
-	const onComment = (block, body, start, end) => {
-		const after = text.slice(end).match(/^\s*(\S)/);
-		const docstring = block && body.startsWith('*') && after && after[1] !== '/';
-		if (!docstring) found.push(span(text, start, end, body));
-	};
+	const onComment = (block, body, start, end) => found.push({ ...span(text, start, end, body), jsdoc: block && body.startsWith('*') });
 	const options = { ecmaVersion: 'latest', allowHashBang: true, onComment };
+	let ast;
 	try {
-		parse(text, { ...options, sourceType: 'module' });
+		ast = parse(text, { ...options, sourceType: 'module' });
 	} catch {
 		found.length = 0;
-		parse(text, { ...options, sourceType: 'script', allowReturnOutsideFunction: true });
+		ast = parse(text, { ...options, sourceType: 'script', allowReturnOutsideFunction: true });
 	}
-	return found;
+	const starts = declarationStarts(ast);
+	return found.filter(c => !(c.jsdoc && starts.has(c.end + text.slice(c.end).search(/\S|$/))));
 }
 
 function cStyleComments(text, lineComments) {
