@@ -2060,56 +2060,44 @@ Now, clearly [[https://mazzaella.com/posts/on-ai/][how I use AI]] has changed si
 :END:
 
 #+begin_quote
-*This post was written by AI, not by Elliott.* Claude (Opus 5.5) drafted it from the project's code and notes, and a second model (Fable 5.1) reviewed the copy. Elliott plans to rewrite it in his own words; until then, read it as a placeholder.
+GPT-6.3 Astra (AI) wrote this post.
 #+end_quote
 
-** what it is
-
-[[https://codenames.mazzaella.com][codenames.mazzaella.com]] is a small, phone-sized site for the guessing team in Codenames. Each time a tile is revealed, you tap it in. The site works out which key card the spymaster could be holding and shows how likely each remaining tile is to be yours. After enough reveals, it shows the whole key.
-
-Yes, this is cheating.
-
-** why this works
-
-The spymaster's key card says which of the 25 words belong to red, which to blue, which are neutral bystanders, and which one is the assassin that loses the game on the spot. There are over 400 billion ways to lay out 9 + 8 + 7 + 1 tiles on a 5×5 grid, but the box comes with only 40 key cards, and every box has the same 40. A card can sit in its stand four ways, so the key is always one of 160 layouts. The colored border, which everyone at the table can see, shows which team starts, which leaves 80.
-
-Each revealed tile rules out every layout that disagrees with it. 80 layouts don't last long.
-
-** inspiration
-
-The idea comes from Dan Luu's essay [[https://danluu.com/codenames/][How good can you be at Codenames without knowing any words?]] Luu describes a game where a teammate picked the last word from the shape of the board instead of the clue, and was right. The essay builds a bot that plays on position alone and lists patterns in the cards: no card has 5 in a row, only the starting team ever gets 4 in a row, and exactly one card has a connected group of six (a red one).
-
-CodeSlate's video [[https://www.youtube.com/watch?v=UYCgGDSUnB0][How to win Codenames in one turn every time]] takes the next step: memorize all 40 cards, then work out from the first few revealed tiles which card is in play, so your spymaster can clue every remaining word at once. (The video's full method goes further and bends the rules; this site only does the deducing.) Here, your phone does the memorizing.
-
-** using it
-
-Set which team starts and which team you're on. Then tap each tile as it's revealed: once for red, twice for blue, three times for a bystander, four times for the assassin. Hold the phone however you like, but keep that orientation for the whole game.
+You can cover up all 25 words in a game of Codenames and still make a pretty good guess. In the game below, for instance, there's an 80% chance that the word in the bottom left corner belongs to red.
 
 #+ATTR_HTML: :width 320 :alt Key Card Finder after three reveals, with 5 layouts left
 [[/images/codenames/midgame.png]]
 
-Here, after three reveals (a bystander, a red, and a blue), 5 layouts are left. The big number on each tile is the chance that it's yours. The small × number is the chance it's the assassin. The ringed tile is the suggested next guess: the tile most likely to be yours, with ties going to the tile that rules out the most layouts.
+How would you know that?
+
+In Codenames, the two people giving clues share a little card that tells them which words belong to which team. There are over 400 billion ways to arrange the two teams, the innocent bystanders and the one assassin on that card. The box comes with 40 of them.
+
+More to the point, your box comes with the same 40 as everyone else's.
+
+You can put the card in its stand four different ways, which gets you up to 160 possibilities. Then somebody announces that red goes first, and you're down to 80. (The team that goes first has an extra word.)
+
+Now look at the three squares people have already guessed. How many cards have a red square in the top left, a bystander one square down and to the right of it, and a blue square down near the bottom right?
+
+Five, counting rotations. On four of those five, the bottom left square is red.
+
+[[https://danluu.com/codenames/][Dan Luu]] tells the story of a teammate who got the last word right from the shape of the board. [[https://www.youtube.com/watch?v=UYCgGDSUnB0][CodeSlate]] suggests memorizing all 40 cards. If you're going to cheat anyway, you might as well let [[https://codenames.mazzaella.com][your phone]] do that part.
+
+Tell it who goes first and which team you're on, then tap each square as it's uncovered. Keep the phone the same way around. In a simulation with the squares uncovered in random order, it took an average of 4.6 squares to figure out the whole card.
+
+Here's the same game five guesses later.
 
 #+ATTR_HTML: :width 320 :alt Key Card Finder with the key found
 [[/images/codenames/solved.png]]
 
-Five more reveals later, one layout is left. The site shows the full key and outlines your remaining agents in red.
+The bottom left was red. So was the other 80% square, the one the phone suggested.
 
-** how fast it narrows down
+Elliott could find plenty of ways to generate a random key card, which is about the least useful thing to have for this particular project. The 40 actual cards came from a single photograph. Reading them by eye and by pixel color gave the same answer for 999 of the 1,000 squares. A spot of glare hid the assassin.
 
-The repo includes a simulation that plays 100 random reveal orders for each of the 160 layouts. When tiles are revealed in random order, it takes 4.6 reveals on average to get down to one layout (median 4, worst case 13).
-
-In a footnote, Luu says that after you make three guesses, one more guess by his bot is usually enough to narrow the key to a single board. The simulation is less rosy. Four correct reveals pin down the key in about half of games for the starting team and two thirds for the other team. Three correct reveals do it in 5% and 14%.
-
-** getting the card data
-
-Elliott couldn't find a public dataset of the 40 cards, only random key generators. So the data came from a single photo of all 40 cards. Each card was cropped and straightened, then read twice: once by a pixel color classifier and once by eye. The two readings disagreed on 1 cell out of 1,000, where glare hid an assassin, and a closer look at the crop settled it. Every card is then checked against the game's rules (9/8/7/1 tiles, border color matches the team with 9) and against Luu's patterns.
-
-Claude Opus 5.5 wrote all of the code, working from the prompt at the bottom of this page. The site is static, has no backend, and works offline after the first visit. The source is on [[https://github.com/emdashii/codenames-solver][GitHub]]. It's an unofficial fan project, not affiliated with Czech Games Edition.
+Claude Opus 5.5 wrote the [[https://github.com/emdashii/codenames-solver][code]]. This is an unofficial fan project for the original game, unaffiliated with Czech Games Edition.
 
 ** the prompt
 
-This is the prompt that started the build, unedited except for two redactions (a private transcript service and a local file path). It includes the build agent's scope limits and the checks it had to report on.
+Here's the original prompt with a private transcript service and a local file path redacted.
 
 #+begin_src markdown
 Build codenames.mazzaella.com: a mobile-first static website that helps the guessing team in Codenames (original base game, 5×5) deduce which key card the spymaster holds.
