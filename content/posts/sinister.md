@@ -11,7 +11,7 @@ draft = false
 
 Try typing _stewardesses_ with both hands. If you touch type on a QWERTY keyboard, you'll have to go a little out of your way to get your right hand involved.
 
-Elliott asked Claude for some words he could type with his left hand. Partway through asking for a little program to find more of them he got to wondering if he could specify, for instance, that he'd like them to be animals.
+Elliott wanted a password he could easily remember and type with one hand. He asked Claude for some words he could type with his left hand, then for a little program to find more of them. And while he was at it, could he have just the animals?
 
 [Sinister](https://sinister.mazzaella.com) has 2,393 words you can type with your left hand. Of those, 107 are animals. How many of them live in water?
 
