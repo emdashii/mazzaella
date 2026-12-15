@@ -727,6 +727,8 @@ additional functionality using pandas and SQLite.
 
 view and use this project [[https://lilypoint.mazzaella.com/][here]]
 
+read about the newer version [[/posts/lilypoint-update/][here]]
+
 I converted the C++ code to Typescript and put it on a website that runs in the browser. I've been wanting to do this for a long time,
 but now with AI the process was much easier.
 
@@ -2047,7 +2049,7 @@ Share magic links through an end-to-end encrypted channel. This is client-side e
 
 ** takeaway
 
-Now, clearly [[https://mazzaella.com/posts/on-ai/][how I use AI]] has changed since last year when I published my brief article about it. I will write an update and when I do link it here. Also as I was typing I kept wondering, hmm I haven’t written anything in a while, I wonder if I sound like an AI. (The answer is [[https://www.pangram.com/history/d3d56397-792a-4bcb-a52a-b180ac998a9e?ucc=i7CfttfAUdj][no]]). I did explicitly censor myself from a few very AI sounding phrasings when describing this project. xD
+Now, clearly [[https://mazzaella.com/posts/on-ai/][how I use AI]] has changed since last year when I published my brief article about it. I will write an update and when I do link it here. (update: [[/posts/on-reading-and-writing-with-ai/][on reading and writing with ai]]) Also as I was typing I kept wondering, hmm I haven’t written anything in a while, I wonder if I sound like an AI. (The answer is [[https://www.pangram.com/history/d3d56397-792a-4bcb-a52a-b180ac998a9e?ucc=i7CfttfAUdj][no]]). I did explicitly censor myself from a few very AI sounding phrasings when describing this project. xD
 
 [[/images/pangram01.png]]
 
