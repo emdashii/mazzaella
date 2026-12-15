@@ -2417,7 +2417,7 @@ Stop and give Elliott exact steps for the GitHub repo, the Netlify project, and 
 </details>
 #+end_export
 
-* on reading and writing with ai          :ai:
+* on reading and writing with ai          :ai:writing:
 :PROPERTIES:
 :EXPORT_FILE_NAME: on-reading-and-writing-with-ai
 :EXPORT_DATE: 2026-12-14

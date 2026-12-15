@@ -2,7 +2,7 @@
 title = "on reading and writing with ai"
 author = ["Elliott Claus"]
 date = 2026-12-14
-tags = ["ai"]
+tags = ["ai", "writing"]
 categories = ["notes"]
 draft = false
 +++
