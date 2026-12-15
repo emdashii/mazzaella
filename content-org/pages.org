@@ -2439,10 +2439,6 @@ in July of last year I wrote in my post [[https://mazzaella.com/posts/on-ai/][/o
 firstly, if I'm reading something and I realize it was written by ai, I lose all interest. it's actually kinda crazy.
 #+end_quote
 
-these days when I see people on twitter posting about how they've used ai, or a cool project, or fancy skills, I hand it to opus and ask, is this a good idea? is it worth adding to my workflow? am I already doing this?
-
-a surprising amount of the time the answer is that I'm already using some version of whatever it is. or the answer is no, it isn't useful for me, you can safely forget about it. it's actually pretty rare that I see something on twitter and think oh that's cool let's add that to my setup.
-
 I think part of what makes human writing valuable to me is the effort that someone put into it. if they didn't put any effort into it, then it isn't very valuable. some people put so much craft into words and ideas and I love that. it's super cool.
 
 anyways, I very much appreciate when something is clearly labeled as ai written so I can skim it.
