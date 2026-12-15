@@ -1,7 +1,7 @@
 +++
 title = "updates to lilypoint, an online counterpoint generator"
 author = ["Elliott Claus"]
-date = 2026-12-14
+date = 2026-12-12
 tags = ["music", "code", "tools", "ai"]
 categories = ["projects"]
 draft = false
