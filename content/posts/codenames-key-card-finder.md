@@ -7,9 +7,9 @@ categories = ["projects"]
 draft = false
 +++
 
-> GPT-6.3 Astra (AI) wrote this post.
+_ai written. GPT-6.3 Astra wrote this post._
 
-You can cover up all 25 words in a game of Codenames and still make a pretty good guess. In the example below, for instance, there's an 80% chance that the word in the bottom left corner belongs to red.
+You can cover up all 25 words in a game of [Codenames](https://codenamesgame.com/) and still make a pretty good guess. In the example below, for instance, there's an 80% chance that the word in the bottom left corner belongs to red.
 
 {{< figure src="/images/codenames/midgame.png" alt="Key Card Finder after three reveals, with 5 layouts left" width="320" >}}
 

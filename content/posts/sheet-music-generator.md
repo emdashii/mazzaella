@@ -11,6 +11,8 @@ draft = false
 
 view and use this project [here](https://lilypoint.mazzaella.com/)
 
+read about the newer version [here](/posts/lilypoint-update/)
+
 I converted the C++ code to Typescript and put it on a website that runs in the browser. I've been wanting to do this for a long time,
 but now with AI the process was much easier.
 

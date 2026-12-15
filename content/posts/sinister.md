@@ -7,11 +7,11 @@ categories = ["projects"]
 draft = false
 +++
 
-> GPT-6.3 Astra (AI) wrote this post.
+_ai written. GPT-6.3 Astra wrote this post._
 
 Try typing _stewardesses_ with both hands. If you touch type on a QWERTY keyboard, you'll have to go a little out of your way to get your right hand involved.
 
-Elliott wanted a password he could easily remember and type with one hand. He asked Claude for some words he could type with his left hand, then for a little program to find more of them. And while he was at it, could he have just the animals?
+Elliott wanted words he could easily remember and type with one hand. He asked Claude for some words he could type with his left hand, then for a little program to find more of them. And while he was at it, could he have just the animals?
 
 [Sinister](https://sinister.mazzaella.com) has 2,393 words you can type with your left hand. Of those, 107 are animals. How many of them live in water?
 
@@ -19,7 +19,7 @@ Elliott wanted a password he could easily remember and type with one hand. He as
 
 Four, apparently. Two if you only want one of each.
 
-There's a difference between the last two questions. Open English WordNet has already gone to the trouble of sorting out which words are animals. It knows, for instance, that a cobra is a snake, a snake is a reptile and a reptile is an animal. So you can work your way down to snakes and be quite sure of getting snakes. (Whether you can type any of them is another question.)
+There's a difference between the last two questions. [Open English WordNet](https://en-word.net/) has already gone to the trouble of sorting out which words are animals. It knows, for instance, that a cobra is a snake, a snake is a reptile and a reptile is an animal. So you can work your way down to snakes and be quite sure of getting snakes. (Whether you can type any of them is another question.)
 
 For “lives in water” you get to decide how good an answer you'd like. A little AI model runs in your browser and gives each word a score. Move the slider a hair to the right in the picture above and you lose both darters.
 
@@ -29,7 +29,7 @@ Switch hands and the site becomes [Dexter](https://sinister.mazzaella.com/?hand=
 
 _Pop_ seems reasonable. It's a little hard to account for _kill_, particularly when the right hand can type _lollipop_.
 
-You can also try Dvorak or Colemak, or pick out the keys yourself. If you find something interesting, copy the address. It includes all your filters.
+You can also try [Dvorak](https://en.wikipedia.org/wiki/Dvorak_keyboard_layout) or [Colemak](https://colemak.com/), or pick out the keys yourself. If you find something interesting, copy the address. It includes all your filters.
 
 _Sinister_ and _dexter_ are Latin for left and right. Claude suggested Sinister. Elliott suggested that the name change when you switch hands. Even the stripe on the shield goes the other way.
 
@@ -61,7 +61,7 @@ Checks that don't rely on your judgment:
 - After the first load, the filters work with the network off (prove it with the devtools offline mode or a Playwright test).
 - Screenshots at phone and desktop widths in light and dark mode.
 
-Stop and give Elliott exact steps for the GitHub repo, the Netlify project, and the GoDaddy CNAME plus Netlify TXT record (copy what triage.mazzaella.com did in C:/Projects/NetworkSetup/CURRENT.md). Before then, finish per the new AGENTS.md: bun test and bun run build pass, commit. Once the repo exists, push to it and verify the Netlify deploy preview at phone width.
+Stop and give Elliott exact steps for the GitHub repo, the Netlify project, and the [DNS provider, removed] CNAME plus Netlify TXT record (copy what [another site, removed] did in [local file path, removed]). Before then, finish per the new AGENTS.md: bun test and bun run build pass, commit. Once the repo exists, push to it and verify the Netlify deploy preview at phone width.
 ```
 
 </details>
