@@ -2490,7 +2490,7 @@ we live in interesting times.
 * updates to lilypoint, an online counterpoint generator          :music:code:tools:ai:
 :PROPERTIES:
 :EXPORT_FILE_NAME: lilypoint-update
-:EXPORT_DATE: 2026-12-14
+:EXPORT_DATE: 2026-12-12
 :EXPORT_TITLE: updates to lilypoint, an online counterpoint generator
 :EXPORT_HUGO_CATEGORIES: projects
 :END:
