@@ -30,6 +30,11 @@ anyways, I very much appreciate when something is clearly labeled as ai written 
 
 at the beginning of my christmas letter this year I made a point of mentioning that I wrote it without any ai assistance. my christmas letter is one of the few things I write for the sake of writing, and there's something almost sacred to me about sitting down to write, whether it's a long text to a friend or a journal entry to clear my head. if I really want to know what I think about something, I'll write about it by hand.
 
+<figure style="margin: 1.5em auto; text-align: center">
+  <a href="https://xkcd.com/3338/"><img src="/images/on-reading-and-writing-with-ai/internet-friends-panel.jpg" width="300" alt="Writing is communication. It’s a way to sync up your brain with someone else’s. Sending someone AI output doesn’t do that."></a>
+  <figcaption><small>Panel from <a href="https://xkcd.com/3338/">xkcd #3338, “Internet Friends”</a> by Randall Munroe · <a href="https://xkcd.com/license.html">CC BY-NC 2.5</a></small></figcaption>
+</figure>
+
 with this blog it's frequently more of an “oh I really want to post this, and if I wait until I have time to sit down and write the whole thing myself, who knows when you'll get to read it.” in which case I think it's worth having an ai write it, labeling it as such, and getting it out into the world.
 
 
