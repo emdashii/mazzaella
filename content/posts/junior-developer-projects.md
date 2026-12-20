@@ -13,7 +13,7 @@ draft = false
 ### coding projects {#coding-projects}
 
 
-#### Junior Developer at [AppVizo](https:appvizo.com/) {#junior-developer-at-appvizo--https-appvizo-dot-com}
+#### Junior Developer at [AppVizo](http://appvizo.com/) {#junior-developer-at-appvizo}
 
 
 #### Started February 2022 | Projects I've worked on: {#started-february-2022-projects-i-ve-worked-on}
@@ -124,7 +124,7 @@ database.
 -   Referencing different types of elements using JavaScript
 -   Code base: JavaScript ES5
 
-{{< figure src="/junior-developer-projects/xplore.png" >}}
+{{< figure src="/junior-developer-projects/xplore.png" alt="Xplore 4.11 in ServiceNow, with an empty code editor on the left, a green Run button above it, and tabs for output, user data, regex, table hierarchy and logs on the right" >}}
 
 
 ### P1Moto {#p1moto}

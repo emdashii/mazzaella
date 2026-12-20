@@ -27,6 +27,7 @@ An experiment in workflow
 
 ** What is a split keyboard?
 
+#+ATTR_HTML: :alt Split Corne keyboard in two dark wood cases, with black, white and blue keycaps and a small screen on each half. Each half has three rows of six keys and three thumb keys.
 [[/split-keyboard/crkbd.jpg]]
 
 This is a split keyboard. In fact, this is my split keyboard. It is a crkbd corne, which I have programmed a custom keymap for.
@@ -99,6 +100,7 @@ and numbers. The third contains all navigation keys and function
 keys. With a keyboard like this, you can program as many layers as
 you want. Here is a map of my keyboard layers.
 
+#+ATTR_HTML: :alt Keymap with three layers. Layer 0 is QWERTY, with GUI, alt, shift and ctrl on the home row when held. Layer 1 has symbols and brackets on the left hand and a number pad on the right. Layer 2 has arrows, home, end, page up and page down, undo, cut, copy and paste on the left, and F1 to F12 on the right. The thumb keys are space, delete, enter and layer switches.
 [[/split-keyboard/keymap.jpg]]
 
 After only a few weeks, I have almost every key memorized on each
@@ -163,7 +165,7 @@ it for the past few weeks and enjoy it. I hadn't seen any keyboard
 layouts that did something similar online, and I researched
 multiple before starting to make my own. My keyboard files are
 available on my
-[[https://github.com/emdashii/qmk_firmware/tree/master/keyboards/crkbd/keymaps/emdashiiAnimation][github]].
+[[https://github.com/emdashii/qmk_firmware/tree/c303e4cf806cdc000bfa9068df2b0a6d0529778d/keyboards/crkbd/keymaps/emdashiiAnimation][github]].
 
 This is my updated keymap. I changed how the layers are accessed a
 bit, to make the navigation layer more prominant. I also added a
@@ -178,6 +180,7 @@ website. :)
 Also, the fourth layer is specifically for
 playing Minecraft :P
 
+#+ATTR_HTML: :alt Version 8 keymap with four layers. The first is QWERTY, with GUI, alt, shift and ctrl on the home row when held. The second has symbols on the left hand and a number pad on the right. The third has navigation and editing keys on the left and F1 to F12 on the right. The fourth, for Minecraft, has letters and the numbers 1 to 4 on the left, and function keys, more numbers, brightness and num lock on the right.
 [[/split-keyboard/crkbdV8-1.jpg]]
 
 There are many options. If you already have mechanical key
@@ -313,6 +316,7 @@ You read all the way to here? Clearly you are interested in how this all went fo
 
 change this setting if you are using windows. it makes life so much better.
 
+#+ATTR_HTML: :alt Windows clipboard history setting, switched on. It says to press the Windows logo key and V to view your clipboard history and paste from it.
 [[/images/wincopy.png]]
 
 ** [[https://organice.200ok.ch/][organice]] shortcuts
@@ -439,6 +443,7 @@ Turns out I've played a lot??
 
 ** mazzaella? elliott?
 
+#+ATTR_HTML: :alt Purple, ruffled blades of Mazzaella splendens seaweed under clear blue-green water, beside a rock
 [[/images/mazz.jpg]]
 
 ** why mazzaella?
@@ -469,6 +474,7 @@ electric unicycle. For entertainment, I default to Twitter and
 YouTube. For society, I mostly spend time with my family and close
 friends.
 
+#+ATTR_HTML: :alt Elliott Claus standing in front of rows of green plants, with trees behind
 [[/images/elliottclaus.jpg]]
 
 (photo from 2021)
@@ -494,8 +500,10 @@ My current location is frequently a dimension composed entirely of sentient jell
 
 ** Designing and manufacturing a DIY Photometer
 
-[[/photometer/photometer.jpg]]
+#+ATTR_HTML: :alt Finished photometer, a blue plastic box with a blank LCD screen on a white cover plate. Below the screen are two small push buttons and a round black cap.
+[[/photometer/finishedphotometer.jpg]]
 
+#+ATTR_HTML: :alt Circuit board layout labeled Photometer v1.4, Elliott Claus. An Arduino Nano sits in the middle, with the screen connector above it, two buttons on the left, and LEDs, resistors, adjustable resistors and a TSL257 light sensor along the bottom.
 [[/photometer/PCB-V1.4.jpg]]
 
 ** Photometer and custom PCB
@@ -554,7 +562,7 @@ A photometer is a device that measures the transmission of light
 
 *** coding projects
 
-**** Junior Developer at [[https:appvizo.com/][AppVizo]]
+**** Junior Developer at [[http://appvizo.com/][AppVizo]]
 
 **** Started February 2022 | Projects I've worked on:
 
@@ -656,6 +664,7 @@ database.
 - Referencing different types of elements using JavaScript
 - Code base: JavaScript ES5
 
+#+ATTR_HTML: :alt Xplore 4.11 in ServiceNow, with an empty code editor on the left, a green Run button above it, and tabs for output, user data, regex, table hierarchy and logs on the right
 [[/junior-developer-projects/xplore.png]]
 
 *** P1Moto
@@ -743,6 +752,7 @@ generated based on the note that came before, using specific
 rules. This means that if you can write a melody, the program can
 write a counterpoint to go along with it.
 
+#+ATTR_HTML: :alt Four two-note examples marked Forbidden, showing parallel fifths, parallel octaves, similar fifths and similar octaves. In each one both voices move in the same direction and land on a fifth or an octave.
 [[/lilypond/image1.png]]
 
 These images are from Burstein, L. Poundie., and Joseph Nathan.
@@ -775,6 +785,7 @@ melodies cannot do.
 This program was written in C++, and was designed to export text
 that fit the .ly file format. Here is the class hierarchy diagram.
 
+#+ATTR_HTML: :alt Class diagram. SpeciesOne and SpeciesTwo inherit from Species. NoteType, Note, GenerateLowerVoice, WritePhrase, Phrase and ExportToFile stand on their own.
 [[/lilypond/image2.png]]
 
 The goal for this project is to build a program that generates
@@ -801,6 +812,7 @@ Note: Caleb N. and I worked on this project together.
 The code still runs, though there are now build errors. I ran it,
 and this is what the program looked like:
 
+#+ATTR_HTML: :alt Sheet music titled does this still work, by Elliott Claus. Two voices move in quarter notes for 30 measures, in D major and then G major, with occasional large leaps down in the lower voice.
 [[/lilypond/image3.png]]
 
  It created a file, which, once I found it, imports into LilyPond
@@ -812,6 +824,7 @@ style 2, then finally style 0 again.
 Here is the first bit
 of the output:
 
+#+ATTR_HTML: :alt Two staves of eleven whole notes, a counterpoint melody above a cantus firmus by Haydn. The intervals between them are 8, 6, 3, 6, 3, 6, 8, 6, 6, 6, 8.
 [[/lilypond/image4.png]]
 
 I am very impressed that it still runs. It looks like there are
@@ -827,6 +840,7 @@ I uploaded all the project files to
 as they were being hosted somewhere else, so at least I'll have
 a copy of the code.
 
+#+ATTR_HTML: :alt Green text in a terminal. For each phrase the program asks for a key, a species type, the number of measures and the notes per measure. Then it asks for a filename, composer and title, and reports that the output file was created.
 Here is a bonus image of what the program looked like when it ran:
 [[/lilypond/image5.png]]
 super impressive xD
@@ -915,16 +929,16 @@ gr
 #+begin_export html
 <form id="workHoursForm" class="test-container">
   <label for="workedHours">Monthly Hours Worked:</label>
-  <input type="number" id="workedHours" required />
+  <input type="number" id="workedHours" min="0" step="any" required />
   <br />
   <label for="hourlyGoal">Monthly Hourly Goal:</label>
-  <input type="number" id="hourlyGoal" required />
+  <input type="number" id="hourlyGoal" min="0" step="any" required />
   <br />
   <label for="dailyGoal">Ideal Hours/Day:</label>
-  <input type="number" id="dailyGoal" required />
+  <input type="number" id="dailyGoal" min="0" step="any" required />
   <br />
   <label for="hourlyRate">Hourly Rate:</label>
-  <input type="number" id="hourlyRate" />
+  <input type="number" id="hourlyRate" min="0" step="any" />
   <br />
   <input type="submit" value="Calculate" />
 </form>
@@ -933,7 +947,7 @@ gr
 *** Results
 
 #+begin_export html
-<div id="results" class="test-container"></div>
+<div id="hours-results" class="test-container" role="status"></div>
 <script src="../../js/hours-calculator.js"></script>
 #+end_export
 
@@ -955,6 +969,7 @@ suspension, but i think i got cheap UHMWPE rope and it was too
 slippery. so i looked up many suspension ideas and then iterated
 on iterlocking loops.
 
+#+ATTR_HTML: :alt Sketches of seven hammock suspension ideas. Idea 1 is a tree strap tied to dyneema with a becket hitch. Idea 2 is a chain of equal loops, and idea 3 is a spliced daisy chain. In idea 4 each loop is twice as long as the last, and in idea 5 three times as long. Idea 6 swaps the longest loop for a dogbone, a single line with an eye at each end. Idea 7 is notes on folding any length over 12 inches in half again.
 [[/images/hammock_suspension.png]]
 
 the reason that i like the loops is that there is no chance for
@@ -990,15 +1005,15 @@ case of overthinking a problem when a $5 solution exists.
 <button id="custom_input" onclick="customInput()"> custom input for my suspension</button>
 <form id="suspensionDefinitionForm" class="test-container">
   <label for="minBuryLength">minimum bury length:</label>
-  <input type="number" id="minBuryLength" required />
+  <input type="number" id="minBuryLength" min="0" step="any" required />
   <br />
   <label for="minFoldLength">minimum fold length:</label>
-  <input type="number" id="minFoldLength" required />
+  <input type="number" id="minFoldLength" min="0.1" step="any" required />
   <br /><br />
   <div class="numbers">
     <div class="numbers">
       <label for="length1">suspension length 1:</label>
-      <input type="number" id="length1" required />
+      <input type="number" id="length1" min="0.1" step="any" required />
       <br />
       <label for="length1type">length 1 type:</label>
       <select id="length1type">
@@ -1008,7 +1023,7 @@ case of overthinking a problem when a $5 solution exists.
     </div>
     <div class="numbers">
       <label for="length2">suspension length 2:</label>
-      <input type="number" id="length2" required />
+      <input type="number" id="length2" min="0.1" step="any" required />
       <br />
       <label for="length2type">length 2 type:</label>
       <select id="length2type">
@@ -1018,7 +1033,7 @@ case of overthinking a problem when a $5 solution exists.
     </div>
     <div class="numbers">
       <label for="length3">suspension length 3:</label>
-      <input type="number" id="length3" required />
+      <input type="number" id="length3" min="0.1" step="any" required />
       <br />
       <label for="length3type">length 3 type:</label>
       <select id="length3type">
@@ -1028,7 +1043,7 @@ case of overthinking a problem when a $5 solution exists.
     </div>
     <div class="numbers">
       <label for="length4">suspension length 4:</label>
-      <input type="number" id="length4" required />
+      <input type="number" id="length4" min="0.1" step="any" required />
       <br />
       <label for="length4type">length 4 type:</label>
       <select id="length4type">
@@ -1038,6 +1053,7 @@ case of overthinking a problem when a $5 solution exists.
     </div>
   </div>
   <br /><br />
+  <div id="suspension-error" role="alert"></div>
   <input type="submit" value="Calculate" />
 </form>
 <div class="row">
@@ -1058,18 +1074,22 @@ case of overthinking a problem when a $5 solution exists.
 
 1. start with at least 20-30 inches of braided rope. fold your it in half.
 
+  #+ATTR_HTML: :alt Orange braided rope folded back on itself, with the fold near the tip of a metal splicing tool
   [[/soft-shackle/noose1.jpg]]
 
 2. about two thickness of the rope from the middle, split the strands in half, so that there are the same number of strands on either side. (note: the number of strands on each side is important. count them to be sure there are the same number.)
 
+  #+ATTR_HTML: :alt The splicing tool pushed through the middle of the braid, with half the strands on each side of it
   [[/soft-shackle/noose2.jpg]]
 
 3. near the end of the longer side, fold the rope in half and poke it through the hold you just made.
 
+  #+ATTR_HTML: :alt The longer side of the rope, folded in half, poking through the gap in the braid so that a small loop comes out the other side
   [[/soft-shackle/noose3.jpg]]
 
 4. continue pulling it through until you are left with a small loop.
 
+  #+ATTR_HTML: :alt A hand holding the finished noose, a small closed loop, next to the two loose rope ends
   [[/soft-shackle/noose4.jpg]]
 
 5. you have created the noose. align both ends before starting the next step.
@@ -1078,70 +1098,86 @@ case of overthinking a problem when a $5 solution exists.
 
 1. it helps a lot if you have a small clamp to hold the rope in place while you work. if not, take some tape and put it around the strands where you want to tie the knot. (note: it is much easier to tie the knot with too much rope and adjust it afterwards. much easier to do that than to tie it in the right spot with just enough rope.)
 
+  #+ATTR_HTML: :alt Both strands held together in a small clamp that rests on a rope spool. The noose hangs below the clamp and the two long tails come out above it.
   [[/soft-shackle/button1.jpg]]
 
 2. this is the part of the guide where someone else's instructions will be *much* better. each part of this knot is symmetrical, and these photos show you what it looks like after you do both sides of the symmetrical steps. [[https://www.animatedknots.com/stopper-loop-knot][these]] are the instructions that i used to learn to tie the button knot.
 
+   #+ATTR_HTML: :alt First step of the button knot, seen from above. The two tails cross to make a loop around the clamp, and one tail leaves on each side.
    [[/soft-shackle/button2.jpg]]
 
 3. tie a two strand wall knot.
 
+  #+ATTR_HTML: :alt The wall knot, a flat ring around the standing strands. Each tail comes up through the loop made by the other, and they leave on opposite sides.
   [[/soft-shackle/button3.jpg]]
 
 4. tie a half knot. this will be what you pass the tails through on the last step.
 
+  #+ATTR_HTML: :alt Each tail now wraps around the side of the wall knot, making two large round loops, one at the top of the photo and one at the bottom. The loops pass underneath the wall knot's outer ring, not over it. The tails leave in opposite directions.
   [[/soft-shackle/button4.jpg]]
 
 5. look at the picture carefully and copy it. this is the most difficult step to explain, but once you understand it, it becomes simple. nothing changed from the image above to the image below other than tightening the knot.
 
+  #+ATTR_HTML: :alt The same knot pulled tighter. The two round loops have shrunk against the wall knot, and the tails still leave on opposite sides.
   [[/soft-shackle/button5.jpg]]
 
 6. open the half knot. again nothing changed with the knot, but see how i opened the middle of the knot to make space for the tails to go down.
 
+  #+ATTR_HTML: :alt The same knot spread open from above. Four rounded loops surround a hole in the center, with one tail on each side.
   [[/soft-shackle/button6.jpg]]
 
 7. pass the tails through the holes, one on either side of the center of the knot. after you tuck the tails through those holes and clean up the knot, it will look like this:
 
+  #+ATTR_HTML: :alt The shackle with its round button knot tied. The two strands of the body run from the knot to the noose, and the two loose tails hang down from under the knot.
   [[/soft-shackle/bury1.jpg]]
 
 here is a photo of the top of the knot, if you tied it correctly. one of the ways to tell if you tied it correctly is that
 everything is symmetrical. another is that if you follow a strand, it should go under two other strands, pop out, then
 under under two strands, pop out, and so on for four times.
 
+#+ATTR_HTML: :alt Top of the finished button knot, round and symmetrical, with strands weaving over and under each other around the center
 [[/soft-shackle/top.jpg]]
 
 ** burying the tails
 
 1. before you bury the tails, tighten the knot. i like to do this by hanging from the soft shackle (close it and put my body weight on it, using the noose to pull the knot tight), or by using pliers to pull each strand of the knot tight.
 
+   #+ATTR_HTML: :alt The shackle with its round button knot tied. The two strands of the body run from the knot to the noose, and the two loose tails hang down from under the knot.
    [[/soft-shackle/bury1.jpg]]
 
 2. when your soft shackle looks like the above image, then you are ready to begin. to do the bury, i use a thin wire wrapped around cardboard.
 
+   #+ATTR_HTML: :alt Scissors cutting into the end of a tail. Next to it is the burying tool, a thin wire wrapped around cardboard and blue tape, already fed through the braid.
    [[/soft-shackle/bury5.jpg]]
 
 3. thin the ends of the tails. there are many ways to do this, but go about an inch up from the end and cut half the strands. (you can also thin in two places for a more gradual reduction in diameter, which is better to get full strength out of the rope.)
 
+  #+ATTR_HTML: :alt The shackle laid out with both tails along the body. The folded end of the wire touches the body about an inch past the ends of the tails.
   [[/soft-shackle/bury2.jpg]]
 
 4. push open the braid and feed the wire in, around where the wire is in the previous photo. depending on your size of rope, you will need a different distance past the ends of the tails. for this rope i go about an inch past.
 
+  #+ATTR_HTML: :alt The wire running inside one strand of the body and coming out right beside the knot. The thinned end of a tail is threaded through the loop of the wire.
   [[/soft-shackle/bury3.jpg]]
 
 5. once you fish the wire through, push it out as close to the knot as you can. put the end of one of the tails through the wire, and fold it back on itself.
 
+  #+ATTR_HTML: :alt The wire pulling the tail down inside the bunched-up braid, away from the knot. The other tail still hangs free.
   [[/soft-shackle/bury4.jpg]]
 
 6. bury the tail by pulling the wire (with the tail in the end of it) through the braid and out again. when it comes out, tug on it with pliers to make sure it is all the way in and there is no bunching.
 
+  #+ATTR_HTML: :alt Both tails pulled through. The braid is bunched up next to the knot on each strand, and the thinned ends of the tails stick out past the bunches.
   [[/soft-shackle/bury6.jpg]]
 
 7. milk the bury (this is the most satisfying part!). from the button knot, unbunch the rope by sliding your fingers down it. if you did it corrently, the tails should be completely inside of the braid. if not, unbury them and enter the braid lower next time.
 
 ** completed soft shackle
 
+#+ATTR_HTML: :alt The shackle after smoothing the braid. Both tails are hidden inside, so the two strands are thicker near the knot and thinner toward the noose.
 [[/soft-shackle/bury7.jpg]]
 
+#+ATTR_HTML: :alt Finished orange soft shackle closed into a ring, with the noose tight around the neck of the button knot
 [[/soft-shackle/complete.jpg]]
 
 * soft shackle info          :reference:soft__shackle:knots:
@@ -1204,6 +1240,7 @@ they are stronger and lighter, and you can make them the exact size that you nee
 
 ** home made soft shackle
 
+#+ATTR_HTML: :alt Finished orange soft shackle closed into a ring, with the noose tight around the neck of the button knot
 [[/soft-shackle/complete.jpg]]
 
 * split keyboard, revisited                        :code:split__keyboard:keyboard:how__to:diy:ideas:design:
@@ -1253,6 +1290,7 @@ graduated to the full keyboard lifestyle yet.)
 
 **** Layer 0 (QWERTY)
 
+#+ATTR_HTML: :alt QWERTY layer. Three rows of five letters per hand, ending in semicolon, comma, period and slash. Held down, the home row is GUI, alt, shift, ctrl on the left and ctrl, shift, alt, GUI on the right, and E and X reach the navigation layer. The thumb keys are delete, tab, enter, navigation, space and backspace.
 [[/split-keyboard/corne36/layer1.png]]
 
 At one point, I tried having lots of layers, with each dedicated to something specific, and many blank keys. I
@@ -1268,6 +1306,7 @@ the right hand. (ctrl, shift, alt, windows on j, k, l, and ;). I've already desc
 
 **** Layer 1 (Navigation)
 
+#+ATTR_HTML: :alt Navigation layer. The left hand has home, up, end and page up on the top row, left, down, right and page down on the home row, and backtick, single quote and double quote on the pinky. The right hand has caret, ampersand, asterisk, insert and escape on top, then plus, ctrl, shift, alt and GUI, then tilde and underscore. The left thumb has backspace, space and QWERTY.
 [[/split-keyboard/corne36/layer2.png]]
 
 On the navigation layer, the left hand has the arrow keys (e s d f) and page up, page down, home, and end. It also
@@ -1278,6 +1317,7 @@ row, for combining with the arrow keys for shortcuts. Then it also has insert, e
 
 **** Layer 2 (Numbers/Symbols)
 
+#+ATTR_HTML: :alt Number and symbol layer. The left hand has exclamation mark, at, hash, dollar and percent on top, the four opening brackets and a backslash on the home row, and the closing brackets and a pipe below. The right hand has a number pad, with period, equals and colon to its left and plus, minus and slash to its right. The thumb keys are Minecraft, QWERTY, period, 0 and backspace.
 [[/split-keyboard/corne36/layer4.png]]
 
 On the number/symbol layer, I have the numbers arranged in a numpad layout for the right hand. Around it I have the
@@ -1288,6 +1328,7 @@ row. Then I have the 1-5 shifted keys above, !, @, #, $, and %. Lastly, I includ
 
 **** Layer 3 (Function/Mouse)
 
+#+ATTR_HTML: :alt Function and mouse layer. The left hand has three mouse speeds on the pinky, then wheel and pointer movement, then middle, right and left click. The right hand has the same three clicks, F1 to F9 laid out like a number pad, and F10, F11 and F12 down the pinky column. The thumb keys are Minecraft, QWERTY, adjust and navigation.
 [[/split-keyboard/corne36/layer5.png]]
 
 On the function/mouse layer, for the left hand I put the mouse keys. I rarely use these, but technically I don't need a
@@ -1297,8 +1338,10 @@ right of them has F10, F11, and F12 going down. That's pretty much it for that l
 
 **** Layer 4 (Gaming) and Layer 5 (Adjustment)
 
+#+ATTR_HTML: :alt Gaming layer, labeled Minecraft. The left hand is tab, Q, W, E, R, then shift, A, S, D, F, then ctrl, 1, 2, 3, 4. The right hand is Y, U, I, O, P, then H, J, K, L, escape, then N, M, G, B, T. The thumb keys are F3, space, QWERTY, number, function and enter.
 [[/split-keyboard/corne36/layer3.png]]
 
+#+ATTR_HTML: :alt Adjustment layer. The left hand has reset, print screen, and keyboard light controls for on and off, cycle, hue, saturation and brightness. The right hand has num lock, caps lock, scroll lock, screen brightness, volume, mute and set QWERTY. The thumb keys are Minecraft, QWERTY, navigation and gaming.
 [[/split-keyboard/corne36/layer6.png]]
 
 These two layers are less interesting, but I am posting the screenshots of them for my own future reference. (Note: Technically layer 4 is actually layer 2, but that is for layer switching purposes.)
@@ -1313,7 +1356,8 @@ away from my keyboard, which is a program called Kanata.
 
 *** TOTEM Build
 
-[[/split-keyboard/totem/totemWireless.jpg]]
+#+ATTR_HTML: :alt Wireless TOTEM split keyboard in white cases, with transparent keycaps over switches with white stems. Each half has staggered columns, an extra outer pinky key and three thumb keys, and no cable joins the halves.
+[[/split-keyboard/totem/totemWireless.JPG]]
 
 My wireless TOTEM keyboard.
 
@@ -1326,7 +1370,8 @@ integrated into my keyboard, and I like the trackball, but after having used bot
 ones much better. My thumb ends up being sore after a few weeks of the thumb ball, whereas the finger ones have not had that issue
 for me. Also because the Charybdis has a trackball, it cannot be wireless, and I really wanted to try a wireless keyboard.
 
-[[/split-keyboard/totem/totemPCB.jpg]]
+#+ATTR_HTML: :alt The two bare TOTEM circuit boards, white and black, still joined by small tabs, with no parts soldered on
+[[/split-keyboard/totem/totemPCB.JPG]]
 
 I ordered all the parts and the PCBs, and got to work building it! Here are a few tips that I remember from my time building:
 
@@ -1341,7 +1386,8 @@ I ordered all the parts and the PCBs, and got to work building it! Here are a fe
   not from the battery. On the other board, I wasn't careful turning it on/off, and broke the switch in the on position. This isn't the
   worst, as it lasts around a month on battery power, and has an auto-standby mode, but it's annoying.
 
-[[/split-keyboard/totem/totemWiredPinks.jpg]]
+#+ATTR_HTML: :alt Wired TOTEM split keyboard in white cases with pink switches, joined by a coiled black cable. White keycaps are on the thumb keys, the outer pinky keys and one home-row key per half. The other keys have transparent keycaps.
+[[/split-keyboard/totem/totemWiredPinks.JPG]]
 
 My wired TOTEM keyboard.
 
@@ -1370,18 +1416,22 @@ I added was putting a shift for one word key on my pinky. This has worked out sl
 switching which shift key I hit. I am good at using the shift on the opposite side from where I'm typing, but because shift is on my middle finger, it
 blocks the d and k keys, depending on which hand is holding down the key.
 
+#+ATTR_HTML: :alt QWERTY layer. Three rows of five letters per hand, plus an outer pinky key on each side, number layer or escape on the left and caps word on the right. The thumb keys are delete, tab, enter, repeat, space and backspace.
 [[/split-keyboard/totem/layer0.png]]
 
 - Layer 0 (QWERTY)
 
+#+ATTR_HTML: :alt Navigation and symbol layer. The left hand has exclamation mark, at, hash, dollar and percent, then GUI, alt, square brackets and backslash, then parentheses, curly brackets and pipe. The right hand has caret, ampersand, asterisk, underscore and backtick, then left, down, up, right and single quote, then home, page down, page up, end and double quote.
 [[/split-keyboard/totem/layer1.png]]
 
 - Layer 1 (Navigation/Symbols)
 
+#+ATTR_HTML: :alt Number and function layer. The left hand has insert, caps lock and print screen on the pinky, F1 to F9 laid out like a number pad, and F12, F11 and F10 in the inner column. The right hand has a number pad, with asterisk, equals and colon to its left and plus, minus and slash to its right. The right thumb has period and 0.
 [[/split-keyboard/totem/layer3.png]]
 
 - Layer 2 (Numbers/Function)
 
+#+ATTR_HTML: :alt Adjustment layer. The left hand has alt, shift, ctrl and GUI, arrow keys, home, end, page up and page down, app, insert and reset. The right hand has num lock, scroll lock, volume up and down, mute, brightness, and previous, next and play.
 [[/split-keyboard/totem/layer4.png]]
 
 - Layer 3 (Adjustment)
@@ -1389,6 +1439,7 @@ blocks the d and k keys, depending on which hand is holding down the key.
 These photos are from the ZMK layout, but I copied it over to a QMK layout for both the TOTEM and the Corne. The photos are missing all the
 secondary functions when you tap and hold a key, as well as the key combos.
 
+#+ATTR_HTML: :alt The QWERTY layer in the ZMK Keymap Editor, with the second function printed on each key. The home row doubles as Windows, alt, shift and ctrl on the left and ctrl, shift, alt and Windows on the right. Escape, delete, tab and space also switch layers when held.
 [[/split-keyboard/totem/layer0wMods.png]]
 
 That's what the layers look like if you also visualize the home row mods, but I think it's more confusing if you don't know what you're looking at.
@@ -1420,12 +1471,12 @@ which was a joy! And now, even if I'm away from my split keyboard, I can still u
 
 my keymaps, from oldest to newest:
 
-- [[https://github.com/emdashii/qmk_firmware/blob/master/keyboards/crkbd/keymaps/emdashiiAnimation/keymap.c][oldest corne keymap]] - my corne keymaps with animations
-- [[https://github.com/emdashii/qmk_firmware/blob/master/keyboards/crkbd/keymaps/emdashii36/keymap.c][corne 36 keymap]] - my corne 36 keymap
-- [[https://github.com/emdashii/qmk_firmware/tree/master/keyboards/crkbd/keymaps/emdashiiHJKL/keymap.c][corne hjkl keymap]] - my corne hjkl keymap
-- [[https://github.com/emdashii/qmk_firmware/tree/master/keyboards/crkbd/keymaps/emdashii_38/keymap.c][corne 38 key keymap]] - my corne 38 keymap
+- [[https://github.com/emdashii/qmk_firmware/blob/c303e4cf806cdc000bfa9068df2b0a6d0529778d/keyboards/crkbd/keymaps/emdashiiAnimation/keymap.c][oldest corne keymap]] - my corne keymaps with animations
+- [[https://github.com/emdashii/qmk_firmware/blob/c303e4cf806cdc000bfa9068df2b0a6d0529778d/keyboards/crkbd/keymaps/emdashii36/keymap.c][corne 36 keymap]] - my corne 36 keymap
+- [[https://github.com/emdashii/qmk_firmware/blob/c303e4cf806cdc000bfa9068df2b0a6d0529778d/keyboards/crkbd/keymaps/emdashiiHJKL/keymap.c][corne hjkl keymap]] - my corne hjkl keymap
+- [[https://github.com/emdashii/qmk_firmware/blob/c303e4cf806cdc000bfa9068df2b0a6d0529778d/keyboards/crkbd/keymaps/emdashii_38/keymap.c][corne 38 key keymap]] - my corne 38 keymap
 - [[https://github.com/emdashii/zmk-config-totem/blob/master/config/totem.keymap][zmk totem keymap]] - my zmk totem keymap
-- [[https://github.com/emdashii/qmk_firmware/blob/master/keyboards/totem/keymaps/emdashii/keymap.c][qmk totem keymap]] - my qmk totem keymap
+- [[https://github.com/emdashii/qmk_firmware/blob/c303e4cf806cdc000bfa9068df2b0a6d0529778d/keyboards/totem/keymaps/emdashii/keymap.c][qmk totem keymap]] - my qmk totem keymap
 - [[https://github.com/emdashii/kanata/blob/main/kanata.kbd][kanata.kbd]] - my kanata keymap
 
 * about the site                         :code:org__mode:design:
@@ -1833,6 +1884,7 @@ if you look at the visualization when the car is lowest, you can visually see if
 
 from the calculations that I used to figure out the math
 
+#+ATTR_HTML: :alt Desmos graph of a 45 degree slope meeting flat ground at the origin. A circle of radius 5 touches both lines, with its center at about (2.07, -5) on the red line that splits the angle between them. The equations for the slope, the circle and its center are listed on the left.
 [[/images/desmos20250810.png]]
 
 * private html pages                         :code:ai:tools:how__to:
@@ -2051,6 +2103,7 @@ Share magic links through an end-to-end encrypted channel. This is client-side e
 
 Now, clearly [[https://mazzaella.com/posts/on-ai/][how I use AI]] has changed since last year when I published my brief article about it. I will write an update and when I do link it here. (update: [[/posts/on-reading-and-writing-with-ai/][on reading and writing with ai]]) Also as I was typing I kept wondering, hmm I haven’t written anything in a while, I wonder if I sound like an AI. (The answer is [[https://www.pangram.com/history/d3d56397-792a-4bcb-a52a-b180ac998a9e?ucc=i7CfttfAUdj][no]]). I did explicitly censor myself from a few very AI sounding phrasings when describing this project. xD
 
+#+ATTR_HTML: :alt Pangram result for a 600-word text titled Since I started using agents. It says Human Written, with a score of 100 percent.
 [[/images/pangram01.png]]
 
 * codenames key card finder                         :code:games:tools:ai:

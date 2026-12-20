@@ -6,7 +6,10 @@ async function initializePlaysTable(config) {
 		const headerRow = document.querySelector('#playsTable thead tr');
 		Object.entries(config.columns).forEach(([key, colConfig]) => {
 			const th = document.createElement('th');
-			th.textContent = colConfig.label;
+			const sortButton = document.createElement('button');
+			sortButton.type = 'button';
+			sortButton.textContent = colConfig.label;
+			th.appendChild(sortButton);
 			th.dataset.column = key;
 			if (!colConfig.visible) {
 				th.style.display = 'none';
@@ -31,15 +34,15 @@ async function initializePlaysTable(config) {
 
 		populateYearFilter(playsData);
 
-		document.getElementById('yearFilter').addEventListener('change', () => {
+		document.getElementById('yearFilter').onchange = () => {
 			filterAndRenderPlays(playsData, config);
-		});
+		};
 
-		document.getElementById('refreshPlays').addEventListener('click', () => {
+		document.getElementById('refreshPlays').onclick = () => {
 			clearCache();
 			clearUI();
 			initializePlaysTable(config);
-		});
+		};
 
 		filterAndRenderPlays(playsData, config);
 
@@ -81,6 +84,7 @@ function filterAndRenderPlays(playsData, config) {
 			.filter(game => game.quantity > 0);
 	}
 
+	document.querySelectorAll('#playsTable th').forEach(th => th.removeAttribute('aria-sort'));
 	renderPlaysTable(filteredData, config.columns);
 }
 
@@ -417,12 +421,12 @@ function formatDate(dateString) {
 function sortPlaysTable(column, playsData, config) {
 	const table = document.getElementById('playsTable');
 	const th = table.querySelector(`th[data-column="${column}"]`);
-	const isAsc = !th.classList.contains('sort-asc');
+	const isAsc = th.getAttribute('aria-sort') !== 'ascending';
 
 	table.querySelectorAll('th').forEach(header => {
-		header.classList.remove('sort-asc', 'sort-desc');
+		header.removeAttribute('aria-sort');
 	});
-	th.classList.add(isAsc ? 'sort-asc' : 'sort-desc');
+	th.setAttribute('aria-sort', isAsc ? 'ascending' : 'descending');
 
 	const yearFilter = document.getElementById('yearFilter').value;
 	let dataToSort = [...playsData.games];

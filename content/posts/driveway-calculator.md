@@ -109,4 +109,4 @@ if you look at the visualization when the car is lowest, you can visually see if
 
 from the calculations that I used to figure out the math
 
-{{< figure src="/images/desmos20250810.png" >}}
+{{< figure src="/images/desmos20250810.png" alt="Desmos graph of a 45 degree slope meeting flat ground at the origin. A circle of radius 5 touches both lines, with its center at about (2.07, -5) on the red line that splits the angle between them. The equations for the slope, the circle and its center are listed on the left." >}}

@@ -15,7 +15,7 @@ function onPath(names) {
 
 export function missingTools() {
 	if (!findChromium()) return 'no Chromium found (set CHROMIUM to its path)';
-	if (!onPath(['hugo'])) return 'hugo is not on PATH';
+	if (!onPath(['hugo', 'hugo.exe'])) return 'hugo is not on PATH';
 	if (!existsSync(join(ROOT, 'themes/hugo-texify3/layouts'))) return 'theme missing (git submodule update --init)';
 	if (!existsSync(join(ROOT, 'node_modules/.bin/postcss'))) return 'PostCSS missing (npm ci)';
 	return null;

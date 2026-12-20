@@ -8,6 +8,11 @@
   display: none;
 }
 
+.theme-aware-image img {
+  max-width: 100%;
+  height: auto;
+}
+
 body.darkmode .theme-aware-image .light-mode {
   display: none;
 }

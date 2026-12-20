@@ -18,7 +18,7 @@ suspension, but i think i got cheap UHMWPE rope and it was too
 slippery. so i looked up many suspension ideas and then iterated
 on iterlocking loops.
 
-{{< figure src="/images/hammock_suspension.png" >}}
+{{< figure src="/images/hammock_suspension.png" alt="Sketches of seven hammock suspension ideas. Idea 1 is a tree strap tied to dyneema with a becket hitch. Idea 2 is a chain of equal loops, and idea 3 is a spliced daisy chain. In idea 4 each loop is twice as long as the last, and in idea 5 three times as long. Idea 6 swaps the longest loop for a dogbone, a single line with an eye at each end. Idea 7 is notes on folding any length over 12 inches in half again." >}}
 
 the reason that i like the loops is that there is no chance for
 them to let me down (assuming i made them correctly). i connect
@@ -54,15 +54,15 @@ case of overthinking a problem when a $5 solution exists.
 <button id="custom_input" onclick="customInput()"> custom input for my suspension</button>
 <form id="suspensionDefinitionForm" class="test-container">
   <label for="minBuryLength">minimum bury length:</label>
-  <input type="number" id="minBuryLength" required />
+  <input type="number" id="minBuryLength" min="0" step="any" required />
   <br />
   <label for="minFoldLength">minimum fold length:</label>
-  <input type="number" id="minFoldLength" required />
+  <input type="number" id="minFoldLength" min="0.1" step="any" required />
   <br /><br />
   <div class="numbers">
     <div class="numbers">
       <label for="length1">suspension length 1:</label>
-      <input type="number" id="length1" required />
+      <input type="number" id="length1" min="0.1" step="any" required />
       <br />
       <label for="length1type">length 1 type:</label>
       <select id="length1type">
@@ -72,7 +72,7 @@ case of overthinking a problem when a $5 solution exists.
     </div>
     <div class="numbers">
       <label for="length2">suspension length 2:</label>
-      <input type="number" id="length2" required />
+      <input type="number" id="length2" min="0.1" step="any" required />
       <br />
       <label for="length2type">length 2 type:</label>
       <select id="length2type">
@@ -82,7 +82,7 @@ case of overthinking a problem when a $5 solution exists.
     </div>
     <div class="numbers">
       <label for="length3">suspension length 3:</label>
-      <input type="number" id="length3" required />
+      <input type="number" id="length3" min="0.1" step="any" required />
       <br />
       <label for="length3type">length 3 type:</label>
       <select id="length3type">
@@ -92,7 +92,7 @@ case of overthinking a problem when a $5 solution exists.
     </div>
     <div class="numbers">
       <label for="length4">suspension length 4:</label>
-      <input type="number" id="length4" required />
+      <input type="number" id="length4" min="0.1" step="any" required />
       <br />
       <label for="length4type">length 4 type:</label>
       <select id="length4type">
@@ -102,6 +102,7 @@ case of overthinking a problem when a $5 solution exists.
     </div>
   </div>
   <br /><br />
+  <div id="suspension-error" role="alert"></div>
   <input type="submit" value="Calculate" />
 </form>
 <div class="row">

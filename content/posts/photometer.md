@@ -9,9 +9,9 @@ draft = false
 
 ## Designing and manufacturing a DIY Photometer {#designing-and-manufacturing-a-diy-photometer}
 
-{{< figure src="/photometer/photometer.jpg" >}}
+{{< figure src="/photometer/finishedphotometer.jpg" alt="Finished photometer, a blue plastic box with a blank LCD screen on a white cover plate. Below the screen are two small push buttons and a round black cap." >}}
 
-{{< figure src="/photometer/PCB-V1.4.jpg" >}}
+{{< figure src="/photometer/PCB-V1.4.jpg" alt="Circuit board layout labeled Photometer v1.4, Elliott Claus. An Arduino Nano sits in the middle, with the screen connector above it, two buttons on the left, and LEDs, resistors, adjustable resistors and a TSL257 light sensor along the bottom." >}}
 
 
 ## Photometer and custom PCB {#photometer-and-custom-pcb}

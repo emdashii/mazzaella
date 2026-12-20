@@ -14,16 +14,16 @@ draft = false
 
 <form id="workHoursForm" class="test-container">
   <label for="workedHours">Monthly Hours Worked:</label>
-  <input type="number" id="workedHours" required />
+  <input type="number" id="workedHours" min="0" step="any" required />
   <br />
   <label for="hourlyGoal">Monthly Hourly Goal:</label>
-  <input type="number" id="hourlyGoal" required />
+  <input type="number" id="hourlyGoal" min="0" step="any" required />
   <br />
   <label for="dailyGoal">Ideal Hours/Day:</label>
-  <input type="number" id="dailyGoal" required />
+  <input type="number" id="dailyGoal" min="0" step="any" required />
   <br />
   <label for="hourlyRate">Hourly Rate:</label>
-  <input type="number" id="hourlyRate" />
+  <input type="number" id="hourlyRate" min="0" step="any" />
   <br />
   <input type="submit" value="Calculate" />
 </form>
@@ -31,5 +31,5 @@ draft = false
 
 ### Results {#results}
 
-<div id="results" class="test-container"></div>
+<div id="hours-results" class="test-container" role="status"></div>
 <script src="../../js/hours-calculator.js"></script>

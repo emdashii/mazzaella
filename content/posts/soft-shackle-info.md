@@ -66,4 +66,4 @@ they are stronger and lighter, and you can make them the exact size that you nee
 
 ## home made soft shackle {#home-made-soft-shackle}
 
-{{< figure src="/soft-shackle/complete.jpg" >}}
+{{< figure src="/soft-shackle/complete.jpg" alt="Finished orange soft shackle closed into a ring, with the noose tight around the neck of the button knot" >}}

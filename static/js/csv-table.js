@@ -72,7 +72,10 @@ async function initializeTable(config) {
 		const headerRow = document.querySelector('#collectionTable thead tr');
 		Object.entries(config.columns).forEach(([key, colConfig]) => {
 			const th = document.createElement('th');
-			th.textContent = colConfig.label;
+			const sortButton = document.createElement('button');
+			sortButton.type = 'button';
+			sortButton.textContent = colConfig.label;
+			th.appendChild(sortButton);
 			th.dataset.column = key;
 			if (!colConfig.visible) {
 				th.style.display = 'none';
@@ -155,12 +158,12 @@ function formatCellData(value, column) {
 function sortTable(column) {
 	const table = document.getElementById('collectionTable');
 	const th = table.querySelector(`th[data-column="${column}"]`);
-	const isAsc = !th.classList.contains('sort-asc');
+	const isAsc = th.getAttribute('aria-sort') !== 'ascending';
 
 	table.querySelectorAll('th').forEach(header => {
-		header.classList.remove('sort-asc', 'sort-desc');
+		header.removeAttribute('aria-sort');
 	});
-	th.classList.add(isAsc ? 'sort-asc' : 'sort-desc');
+	th.setAttribute('aria-sort', isAsc ? 'ascending' : 'descending');
 
 	const rows = Array.from(table.querySelectorAll('tbody tr'));
 	const idx = [...table.querySelectorAll('th')].findIndex(header => header.dataset.column === column);
