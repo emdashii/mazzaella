@@ -1,3 +1,5 @@
+const MAX_COMBINATIONS = 20000;
+
 function customInput() {
 	document.getElementById('minFoldLength').value = 20;
 	document.getElementById('minBuryLength').value = 5;
@@ -22,52 +24,62 @@ document.addEventListener('DOMContentLoaded', function () {
 			p.innerHTML = highlighted;
 		});
 	});
+	function isPositive(number) {
+		return Number.isFinite(number) && number > 0;
+	}
+
+	function findProblem(minFoldLength, minBuryLength, ropes) {
+		if (!isPositive(minFoldLength)) return 'minimum fold length must be more than 0.';
+		if (!Number.isFinite(minBuryLength) || minBuryLength < 0) return 'minimum bury length must be 0 or more.';
+		const badRope = ropes.findIndex(rope => !isPositive(rope.length));
+		if (badRope !== -1) return `suspension length ${badRope + 1} must be more than 0.`;
+		const combinations = ropes.reduce(
+			(count, rope) => count * (getFoldedLengths(rope.length, minFoldLength).length + 1),
+			1,
+		);
+		if (combinations > MAX_COMBINATIONS) return 'too many combinations to list. use a larger minimum fold length.';
+		return '';
+	}
+
+	function getFoldedLengths(originalLength, minFoldLength) {
+		const lengths = [];
+		let currentLength = originalLength;
+		let folds = 0;
+
+		lengths.push({ length: currentLength, folds: folds });
+
+		while (currentLength >= minFoldLength * 2) {
+			currentLength = currentLength / 2;
+			folds++;
+			lengths.push({ length: currentLength, folds: folds });
+		}
+
+		return lengths;
+	}
+
 	function calculateSuspensionOptions() {
 		const minFoldLength = parseFloat(document.getElementById('minFoldLength').value);
-		const lengths = [
-			parseFloat(document.getElementById('length1').value),
-			parseFloat(document.getElementById('length2').value),
-			parseFloat(document.getElementById('length3').value),
-			parseFloat(document.getElementById('length4').value),
-		].filter(length => !isNaN(length) && length > 0);
-		const types = [
-			document.getElementById('length1type').value,
-			document.getElementById('length2type').value,
-			document.getElementById('length3type').value,
-			document.getElementById('length4type').value,
-		].slice(0, lengths.length);
-		function calculateRopeNeeded(length, type) {
-			const buryLength = parseFloat(document.getElementById('minBuryLength').value);
-			if (type === 'dogbone') {
-				return length + buryLength * 2;
-			} else {
-				return length * 2 + buryLength * 2;
-			}
+		const minBuryLength = parseFloat(document.getElementById('minBuryLength').value);
+		const ropes = [1, 2, 3, 4].map(number => ({
+			length: parseFloat(document.getElementById(`length${number}`).value),
+			type: document.getElementById(`length${number}type`).value,
+		}));
+
+		const problem = findProblem(minFoldLength, minBuryLength, ropes);
+		document.getElementById('suspension-error').textContent = problem;
+		if (problem) {
+			results.innerHTML = '';
+			return;
 		}
-		const ropeRequirements = lengths.map((length, index) => ({
+
+		const ropeRequirements = ropes.map(({ length, type }, index) => ({
 			loopNumber: index + 1,
 			loopLength: length,
-			type: types[index],
-			ropeNeeded: calculateRopeNeeded(length, types[index]),
+			type: type,
+			ropeNeeded: (type === 'dogbone' ? length : length * 2) + minBuryLength * 2,
 		}));
 		const totalRopeNeeded = ropeRequirements.reduce((sum, req) => sum + req.ropeNeeded, 0);
 		const lengthCombinations = new Map();
-		function getFoldedLengths(originalLength) {
-			const lengths = [];
-			let currentLength = originalLength;
-			let folds = 0;
-
-			lengths.push({ length: currentLength, folds: folds });
-
-			while (currentLength >= minFoldLength * 2) {
-				currentLength = currentLength / 2;
-				folds++;
-				lengths.push({ length: currentLength, folds: folds });
-			}
-
-			return lengths;
-		}
-
 		function* generateCombinations(arr, size) {
 			if (size === 1) {
 				for (let i = 0; i < arr.length; i++) {
@@ -89,7 +101,7 @@ document.addEventListener('DOMContentLoaded', function () {
 			const loopData = lengths.map((length, index) => ({
 				originalLength: length,
 				loopIndex: index + 1,
-				foldedOptions: getFoldedLengths(length),
+				foldedOptions: getFoldedLengths(length, minFoldLength),
 			}));
 
 			const indices = [...Array(loopData.length).keys()];
@@ -143,7 +155,7 @@ document.addEventListener('DOMContentLoaded', function () {
 				.join(' + ');
 		}
 
-		calculateCombinations(lengths);
+		calculateCombinations(ropes.map(rope => rope.length));
 
 		const sortedLengths = Array.from(lengthCombinations.keys()).sort((a, b) => a - b);
 		const spacing = calculateAverageSpacing(sortedLengths);
@@ -203,6 +215,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
 		html += '</div></div></div>';
 
-		resultsDiv.innerHTML = html;
+		results.innerHTML = html;
 	}
 });
