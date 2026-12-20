@@ -44,7 +44,7 @@ draft = false
 
 4.  tie a half knot. this will be what you pass the tails through on the last step.
 
-    {{< figure src="/soft-shackle/button4.jpg" alt="Above the wall knot, the two tails cross in a loose half knot that leaves one round loop on each side. The tails leave in opposite directions." >}}
+    {{< figure src="/soft-shackle/button4.jpg" alt="Each tail now wraps around the side of the wall knot, making two large round loops, one at the top of the photo and one at the bottom. The loops pass underneath the wall knot's outer ring, not over it. The tails leave in opposite directions." >}}
 
 5.  look at the picture carefully and copy it. this is the most difficult step to explain, but once you understand it, it becomes simple. nothing changed from the image above to the image below other than tightening the knot.
 

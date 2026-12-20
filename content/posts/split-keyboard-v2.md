@@ -115,7 +115,7 @@ away from my keyboard, which is a program called Kanata.
 
 ### TOTEM Build {#totem-build}
 
-{{< figure src="/split-keyboard/totem/totemWireless.JPG" alt="Wireless TOTEM split keyboard in white cases with clear switches and no keycaps. Each half has staggered columns, an extra outer pinky key and three thumb keys, and no cable joins the halves." >}}
+{{< figure src="/split-keyboard/totem/totemWireless.JPG" alt="Wireless TOTEM split keyboard in white cases, with transparent keycaps over switches with white stems. Each half has staggered columns, an extra outer pinky key and three thumb keys, and no cable joins the halves." >}}
 
 My wireless TOTEM keyboard.
 
@@ -143,7 +143,7 @@ I ordered all the parts and the PCBs, and got to work building it! Here are a fe
     not from the battery. On the other board, I wasn't careful turning it on/off, and broke the switch in the on position. This isn't the
     worst, as it lasts around a month on battery power, and has an auto-standby mode, but it's annoying.
 
-{{< figure src="/split-keyboard/totem/totemWiredPinks.JPG" alt="Wired TOTEM split keyboard in white cases with pink switches, joined by a coiled black cable. White keycaps are on the thumb keys, outer pinky keys and a few others." >}}
+{{< figure src="/split-keyboard/totem/totemWiredPinks.JPG" alt="Wired TOTEM split keyboard in white cases with pink switches, joined by a coiled black cable. White keycaps are on the thumb keys, the outer pinky keys and one home-row key per half. The other keys have transparent keycaps." >}}
 
 My wired TOTEM keyboard.
 
