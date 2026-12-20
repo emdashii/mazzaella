@@ -27,6 +27,16 @@
 	border-bottom: 1px solid var(--bg2);
 }
 
+.collection-table th button {
+	background: none;
+	border: 0;
+	padding: 0;
+	color: inherit;
+	font: inherit;
+	text-align: inherit;
+	cursor: pointer;
+}
+
 .collection-table th:hover {
 	background: var(--bg_h);
 }
@@ -38,12 +48,12 @@
 	opacity: 0.5;
 }
 
-.collection-table th.sort-asc::after {
+.collection-table th[aria-sort="ascending"]::after {
 	content: '↓';
 	opacity: 1;
 }
 
-.collection-table th.sort-desc::after {
+.collection-table th[aria-sort="descending"]::after {
 	content: '↑';
 	opacity: 1;
 }
