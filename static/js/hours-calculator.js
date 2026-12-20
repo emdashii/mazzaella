@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
 	const form = document.getElementById('workHoursForm');
-	const results = document.getElementById('results');
+	const results = document.getElementById('hours-results');
 
 	form.addEventListener('submit', function (e) {
 		e.preventDefault();
@@ -12,6 +12,15 @@ document.addEventListener('DOMContentLoaded', function () {
 		});
 	});
 
+	function countWorkDays(year, month, firstDate, lastDate) {
+		let workDays = 0;
+		for (let date = firstDate; date <= lastDate; date++) {
+			const weekday = new Date(year, month, date).getDay();
+			if (weekday !== 0 && weekday !== 6) workDays++;
+		}
+		return workDays;
+	}
+
 	function calculateWorkHours() {
 		const workedHours = parseFloat(document.getElementById('workedHours').value);
 		const hourlyGoal = parseFloat(document.getElementById('hourlyGoal').value);
@@ -19,53 +28,51 @@ document.addEventListener('DOMContentLoaded', function () {
 		const hourlyRate = parseFloat(document.getElementById('hourlyRate').value);
 
 		const now = new Date();
-		const lastDay = new Date(now.getFullYear(), now.getMonth() + 1, 0);
-		const beginningOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
-		let remainingWorkDays = 0;
-		let totalWorkDays = 0;
+		const year = now.getFullYear();
+		const month = now.getMonth();
+		const lastDate = new Date(year, month + 1, 0).getDate();
+		const remainingWorkDays = countWorkDays(year, month, now.getDate(), lastDate);
+		const elapsedWorkDays = countWorkDays(year, month, 1, now.getDate() - 1);
 
-		for (let d = now; d <= lastDay; d.setDate(d.getDate() + 1)) {
-			if (d.getDay() !== 0 && d.getDay() !== 6) remainingWorkDays++;
-		}
-		for (let d = beginningOfMonth; d <= lastDay; d.setDate(d.getDate() + 1)) {
-			if (d.getDay() !== 0 && d.getDay() !== 6) totalWorkDays++;
-		}
-
-		const totalMonthlyHours = hourlyGoal;
-		const remainingHours = totalMonthlyHours - workedHours;
+		const remainingHours = Math.max(hourlyGoal - workedHours, 0);
 		const dailyRequired = remainingHours / remainingWorkDays;
-		const onTrack = dailyRequired <= dailyGoal;
-		const monthlyHoursAtCurrentRate =
-			workedHours + (remainingWorkDays * workedHours) / (totalWorkDays - remainingWorkDays);
-		const monthlyHoursAtTargetRate = remainingWorkDays * dailyGoal + workedHours;
+		const goalReached = remainingHours === 0;
+		const onTrack = goalReached || dailyRequired <= dailyGoal;
+		const hasRate = !Number.isNaN(hourlyRate);
+		const making = hours => (hasRate ? `, making $${(hours * hourlyRate).toFixed(2)}` : '');
 
-		let resultHtml = `
+		const lines = [
+			`Remaining work days this month: ${remainingWorkDays}`,
+			`Remaining hours to work: ${remainingHours.toFixed(2)}`,
+		];
+		if (elapsedWorkDays > 0) {
+			const projected = workedHours + (remainingWorkDays * workedHours) / elapsedWorkDays;
+			lines.push(`At this rate, you will work ${projected.toFixed(2)} hours this month${making(projected)}.`);
+		}
+		const projectedAtTarget = remainingWorkDays * dailyGoal + workedHours;
+		lines.push(
+			`At your target hours/day, you will work ${projectedAtTarget.toFixed(2)} hours this month${making(projectedAtTarget)}.`,
+		);
+		if (elapsedWorkDays > 0) {
+			lines.push(`Average daily hours worked so far: ${(workedHours / elapsedWorkDays).toFixed(2)}`);
+		}
+		lines.push(`Days already worked: ${elapsedWorkDays}`);
+		if (hasRate) lines.push(`Money already earned: $${(workedHours * hourlyRate).toFixed(2)}`);
+
+		if (goalReached) {
+			lines.push("You've reached your Monthly Hourly Goal.");
+		} else if (remainingWorkDays === 0) {
+			lines.push('No work days are left this month to reach your Monthly Hourly Goal.');
+		} else {
+			const aim = onTrack ? 'To stay on track to meet your Monthly Hourly Goal' : 'To get back on track';
+			lines.push(`${aim}, work ${dailyRequired.toFixed(2)} hours each remaining work day.`);
+		}
+
+		results.innerHTML = `
     <p class="${onTrack ? 'on-track' : 'behind-schedule'}">
         Status: ${onTrack ? 'On track' : 'Behind schedule'}
     </p>
-    <p>Remaining work days this month: ${remainingWorkDays}</p>
-    <p>Remaining hours to work: ${remainingHours.toFixed(2)}</p>
-    <p>At this rate, you will work ${monthlyHoursAtCurrentRate.toFixed(2)} hours this month, making $${(
-			monthlyHoursAtCurrentRate * hourlyRate
-		).toFixed(2)}.</p>
-    <p>At your target hours/day, you will work ${monthlyHoursAtTargetRate.toFixed(2)} hours this month, making $${(
-			monthlyHoursAtTargetRate * hourlyRate
-		).toFixed(2)}.</p>
-    <p>Average daily hours worked so far: ${(workedHours / (totalWorkDays - remainingWorkDays)).toFixed(2)}</p>
-    <p>Days already worked: ${totalWorkDays - remainingWorkDays}</p>
-    <p>Money already earned: $${(workedHours * hourlyRate).toFixed(2)}</p>
+    ${lines.map(line => `<p>${line}</p>`).join('\n    ')}
         `;
-
-		if (!onTrack) {
-			resultHtml += `
-      <p>To get back on track, work ${dailyRequired.toFixed(2)} hours each remaining work day.</p>
-            `;
-		} else {
-			resultHtml += `<p>To stay on track to meet your Monthly Hourly Goal, work ${dailyRequired.toFixed(
-				2,
-			)} hours each remaining work day.</p>`;
-		}
-
-		results.innerHTML = resultHtml;
 	}
 });
