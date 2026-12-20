@@ -50,6 +50,8 @@ not make that?
 ## other little sites i've built
 
 -   [arc almanac](https://arcalmanac.com/) - an anime, light novel, and manga mapping/comparison site
+-   [title tales](https://titletales.mazzaella.com/) - a party game: invent the first line of a real book and fool your friends into voting for it
+-   [upside down kingdom](https://kingdom.mazzaella.com/upside-down) - a short quiz about what jesus taught (plus the [survey](https://kingdom.mazzaella.com/jesus-or-pharisee) behind barna's 2013 jesus-or-pharisees study)
 -   [key card finder](https://codenames.mazzaella.com/) - works out the codenames key card from revealed tiles ([post](/posts/codenames-key-card-finder/))
 -   [sinister](https://sinister.mazzaella.com/) - finds words you can type with one hand (or [dexter](https://sinister.mazzaella.com/?hand=right), the other one) ([post](/posts/sinister/))
 -   [lilypoint](https://lilypoint.mazzaella.com/) - a website for my counterpoint generator ([post](/posts/sheet-music-generator/))
