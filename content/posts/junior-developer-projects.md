@@ -13,7 +13,7 @@ draft = false
 ### coding projects {#coding-projects}
 
 
-#### Junior Developer at [AppVizo](https:appvizo.com/) {#junior-developer-at-appvizo--https-appvizo-dot-com}
+#### Junior Developer at [AppVizo](http://appvizo.com/) {#junior-developer-at-appvizo}
 
 
 #### Started February 2022 | Projects I've worked on: {#started-february-2022-projects-i-ve-worked-on}

@@ -150,7 +150,7 @@ it for the past few weeks and enjoy it. I hadn't seen any keyboard
 layouts that did something similar online, and I researched
 multiple before starting to make my own. My keyboard files are
 available on my
-[github](https://github.com/emdashii/qmk_firmware/tree/master/keyboards/crkbd/keymaps/emdashiiAnimation).
+[github](https://github.com/emdashii/qmk_firmware/tree/c303e4cf806cdc000bfa9068df2b0a6d0529778d/keyboards/crkbd/keymaps/emdashiiAnimation).
 
 This is my updated keymap. I changed how the layers are accessed a
 bit, to make the navigation layer more prominant. I also added a

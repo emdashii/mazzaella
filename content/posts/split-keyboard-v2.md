@@ -115,7 +115,7 @@ away from my keyboard, which is a program called Kanata.
 
 ### TOTEM Build {#totem-build}
 
-{{< figure src="/split-keyboard/totem/totemWireless.jpg" >}}
+{{< figure src="/split-keyboard/totem/totemWireless.JPG" >}}
 
 My wireless TOTEM keyboard.
 
@@ -128,7 +128,7 @@ integrated into my keyboard, and I like the trackball, but after having used bot
 ones much better. My thumb ends up being sore after a few weeks of the thumb ball, whereas the finger ones have not had that issue
 for me. Also because the Charybdis has a trackball, it cannot be wireless, and I really wanted to try a wireless keyboard.
 
-{{< figure src="/split-keyboard/totem/totemPCB.jpg" >}}
+{{< figure src="/split-keyboard/totem/totemPCB.JPG" >}}
 
 I ordered all the parts and the PCBs, and got to work building it! Here are a few tips that I remember from my time building:
 
@@ -143,7 +143,7 @@ I ordered all the parts and the PCBs, and got to work building it! Here are a fe
     not from the battery. On the other board, I wasn't careful turning it on/off, and broke the switch in the on position. This isn't the
     worst, as it lasts around a month on battery power, and has an auto-standby mode, but it's annoying.
 
-{{< figure src="/split-keyboard/totem/totemWiredPinks.jpg" >}}
+{{< figure src="/split-keyboard/totem/totemWiredPinks.JPG" >}}
 
 My wired TOTEM keyboard.
 
@@ -226,10 +226,10 @@ which was a joy! And now, even if I'm away from my split keyboard, I can still u
 
 my keymaps, from oldest to newest:
 
--   [oldest corne keymap](https://github.com/emdashii/qmk_firmware/blob/master/keyboards/crkbd/keymaps/emdashiiAnimation/keymap.c) - my corne keymaps with animations
--   [corne 36 keymap](https://github.com/emdashii/qmk_firmware/blob/master/keyboards/crkbd/keymaps/emdashii36/keymap.c) - my corne 36 keymap
--   [corne hjkl keymap](https://github.com/emdashii/qmk_firmware/tree/master/keyboards/crkbd/keymaps/emdashiiHJKL/keymap.c) - my corne hjkl keymap
--   [corne 38 key keymap](https://github.com/emdashii/qmk_firmware/tree/master/keyboards/crkbd/keymaps/emdashii_38/keymap.c) - my corne 38 keymap
+-   [oldest corne keymap](https://github.com/emdashii/qmk_firmware/blob/c303e4cf806cdc000bfa9068df2b0a6d0529778d/keyboards/crkbd/keymaps/emdashiiAnimation/keymap.c) - my corne keymaps with animations
+-   [corne 36 keymap](https://github.com/emdashii/qmk_firmware/blob/c303e4cf806cdc000bfa9068df2b0a6d0529778d/keyboards/crkbd/keymaps/emdashii36/keymap.c) - my corne 36 keymap
+-   [corne hjkl keymap](https://github.com/emdashii/qmk_firmware/blob/c303e4cf806cdc000bfa9068df2b0a6d0529778d/keyboards/crkbd/keymaps/emdashiiHJKL/keymap.c) - my corne hjkl keymap
+-   [corne 38 key keymap](https://github.com/emdashii/qmk_firmware/blob/c303e4cf806cdc000bfa9068df2b0a6d0529778d/keyboards/crkbd/keymaps/emdashii_38/keymap.c) - my corne 38 keymap
 -   [zmk totem keymap](https://github.com/emdashii/zmk-config-totem/blob/master/config/totem.keymap) - my zmk totem keymap
--   [qmk totem keymap](https://github.com/emdashii/qmk_firmware/blob/master/keyboards/totem/keymaps/emdashii/keymap.c) - my qmk totem keymap
+-   [qmk totem keymap](https://github.com/emdashii/qmk_firmware/blob/c303e4cf806cdc000bfa9068df2b0a6d0529778d/keyboards/totem/keymaps/emdashii/keymap.c) - my qmk totem keymap
 -   [kanata.kbd](https://github.com/emdashii/kanata/blob/main/kanata.kbd) - my kanata keymap

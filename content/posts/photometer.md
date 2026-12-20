@@ -9,7 +9,7 @@ draft = false
 
 ## Designing and manufacturing a DIY Photometer {#designing-and-manufacturing-a-diy-photometer}
 
-{{< figure src="/photometer/photometer.jpg" >}}
+{{< figure src="/photometer/finishedphotometer.jpg" >}}
 
 {{< figure src="/photometer/PCB-V1.4.jpg" >}}
 
