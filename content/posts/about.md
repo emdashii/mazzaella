@@ -9,7 +9,7 @@ draft = false
 
 ## mazzaella? elliott? {#mazzaella-elliott}
 
-{{< figure src="/images/mazz.jpg" >}}
+{{< figure src="/images/mazz.jpg" alt="Purple, ruffled blades of Mazzaella splendens seaweed under clear blue-green water, beside a rock" >}}
 
 
 ## why mazzaella? {#why-mazzaella}
@@ -41,7 +41,7 @@ electric unicycle. For entertainment, I default to Twitter and
 YouTube. For society, I mostly spend time with my family and close
 friends.
 
-{{< figure src="/images/elliottclaus.jpg" >}}
+{{< figure src="/images/elliottclaus.jpg" alt="Elliott Claus standing in front of rows of green plants, with trees behind" >}}
 
 (photo from 2021)
 

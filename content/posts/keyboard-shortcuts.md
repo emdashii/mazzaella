@@ -98,7 +98,7 @@ draft = false
 
 change this setting if you are using windows. it makes life so much better.
 
-{{< figure src="/images/wincopy.png" >}}
+{{< figure src="/images/wincopy.png" alt="Windows clipboard history setting, switched on. It says to press the Windows logo key and V to view your clipboard history and paste from it." >}}
 
 
 ## [organice](https://organice.200ok.ch/) shortcuts {#organice-shortcuts}

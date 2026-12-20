@@ -18,7 +18,7 @@ suspension, but i think i got cheap UHMWPE rope and it was too
 slippery. so i looked up many suspension ideas and then iterated
 on iterlocking loops.
 
-{{< figure src="/images/hammock_suspension.png" >}}
+{{< figure src="/images/hammock_suspension.png" alt="Sketches of seven hammock suspension ideas. Idea 1 is a tree strap tied to dyneema with a becket hitch. Idea 2 is a chain of equal loops, and idea 3 is a spliced daisy chain. In idea 4 each loop is twice as long as the last, and in idea 5 three times as long. Idea 6 swaps the longest loop for a dogbone, a single line with an eye at each end. Idea 7 is notes on folding any length over 12 inches in half again." >}}
 
 the reason that i like the loops is that there is no chance for
 them to let me down (assuming i made them correctly). i connect

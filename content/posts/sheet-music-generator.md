@@ -29,7 +29,7 @@ generated based on the note that came before, using specific
 rules. This means that if you can write a melody, the program can
 write a counterpoint to go along with it.
 
-{{< figure src="/lilypond/image1.png" >}}
+{{< figure src="/lilypond/image1.png" alt="Four two-note examples marked Forbidden, showing parallel fifths, parallel octaves, similar fifths and similar octaves. In each one both voices move in the same direction and land on a fifth or an octave." >}}
 
 These images are from Burstein, L. Poundie., and Joseph Nathan.
 Straus.
@@ -65,7 +65,7 @@ melodies cannot do.
 This program was written in C++, and was designed to export text
 that fit the .ly file format. Here is the class hierarchy diagram.
 
-{{< figure src="/lilypond/image2.png" >}}
+{{< figure src="/lilypond/image2.png" alt="Class diagram. SpeciesOne and SpeciesTwo inherit from Species. NoteType, Note, GenerateLowerVoice, WritePhrase, Phrase and ExportToFile stand on their own." >}}
 
 The goal for this project is to build a program that generates
 correct two-voice counterpoint.
@@ -93,7 +93,7 @@ Note: Caleb N. and I worked on this project together.
 The code still runs, though there are now build errors. I ran it,
 and this is what the program looked like:
 
-{{< figure src="/lilypond/image3.png" >}}
+{{< figure src="/lilypond/image3.png" alt="Sheet music titled does this still work, by Elliott Claus. Two voices move in quarter notes for 30 measures, in D major and then G major, with occasional large leaps down in the lower voice." >}}
 
  It created a file, which, once I found it, imports into LilyPond
 correctly and plays. You can copy the outputted text and put it
@@ -104,7 +104,7 @@ style 2, then finally style 0 again.
 Here is the first bit
 of the output:
 
-{{< figure src="/lilypond/image4.png" >}}
+{{< figure src="/lilypond/image4.png" alt="Two staves of eleven whole notes, a counterpoint melody above a cantus firmus by Haydn. The intervals between them are 8, 6, 3, 6, 3, 6, 8, 6, 6, 6, 8." >}}
 
 I am very impressed that it still runs. It looks like there are
 some notes for which the logic may be wrong, given the large jumps
@@ -120,7 +120,7 @@ as they were being hosted somewhere else, so at least I'll have
 a copy of the code.
 
 Here is a bonus image of what the program looked like when it ran:
-![](/lilypond/image5.png)
+![Green text in a terminal. For each phrase the program asks for a key, a species type, the number of measures and the notes per measure. Then it asks for a filename, composer and title, and reports that the output file was created.](/lilypond/image5.png)
 super impressive xD
 
 

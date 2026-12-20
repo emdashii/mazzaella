@@ -12,7 +12,7 @@ An experiment in workflow
 
 ## What is a split keyboard? {#what-is-a-split-keyboard}
 
-{{< figure src="/split-keyboard/crkbd.jpg" >}}
+{{< figure src="/split-keyboard/crkbd.jpg" alt="Split Corne keyboard in two dark wood cases, with black, white and blue keycaps and a small screen on each half. Each half has three rows of six keys and three thumb keys." >}}
 
 This is a split keyboard. In fact, this is my split keyboard. It is a crkbd corne, which I have programmed a custom keymap for.
 
@@ -86,7 +86,7 @@ and numbers. The third contains all navigation keys and function
 keys. With a keyboard like this, you can program as many layers as
 you want. Here is a map of my keyboard layers.
 
-{{< figure src="/split-keyboard/keymap.jpg" >}}
+{{< figure src="/split-keyboard/keymap.jpg" alt="Keymap with three layers. Layer 0 is QWERTY, with GUI, alt, shift and ctrl on the home row when held. Layer 1 has symbols and brackets on the left hand and a number pad on the right. Layer 2 has arrows, home, end, page up and page down, undo, cut, copy and paste on the left, and F1 to F12 on the right. The thumb keys are space, delete, enter and layer switches." >}}
 
 After only a few weeks, I have almost every key memorized on each
 layer. This is way better than on the standard keyboard, where I
@@ -165,7 +165,7 @@ website. :)
 Also, the fourth layer is specifically for
 playing Minecraft :P
 
-{{< figure src="/split-keyboard/crkbdV8-1.jpg" >}}
+{{< figure src="/split-keyboard/crkbdV8-1.jpg" alt="Version 8 keymap with four layers. The first is QWERTY, with GUI, alt, shift and ctrl on the home row when held. The second has symbols on the left hand and a number pad on the right. The third has navigation and editing keys on the left and F1 to F12 on the right. The fourth, for Minecraft, has letters and the numbers 1 to 4 on the left, and function keys, more numbers, brightness and num lock on the right." >}}
 
 There are many options. If you already have mechanical key
 switches and caps, the cheapest is probably to build your own.

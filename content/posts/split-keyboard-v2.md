@@ -49,7 +49,7 @@ graduated to the full keyboard lifestyle yet.)
 
 #### Layer 0 (QWERTY) {#layer-0--qwerty}
 
-{{< figure src="/split-keyboard/corne36/layer1.png" >}}
+{{< figure src="/split-keyboard/corne36/layer1.png" alt="QWERTY layer. Three rows of five letters per hand, ending in semicolon, comma, period and slash. Held down, the home row is GUI, alt, shift, ctrl on the left and ctrl, shift, alt, GUI on the right, and E and X reach the navigation layer. The thumb keys are delete, tab, enter, navigation, space and backspace." >}}
 
 At one point, I tried having lots of layers, with each dedicated to something specific, and many blank keys. I
 was thinking that I could use tapping of thumb keys to quickly travel between lots of layers, but it turned out
@@ -65,7 +65,7 @@ the right hand. (ctrl, shift, alt, windows on j, k, l, and ;). I've already desc
 
 #### Layer 1 (Navigation) {#layer-1--navigation}
 
-{{< figure src="/split-keyboard/corne36/layer2.png" >}}
+{{< figure src="/split-keyboard/corne36/layer2.png" alt="Navigation layer. The left hand has home, up, end and page up on the top row, left, down, right and page down on the home row, and backtick, single quote and double quote on the pinky. The right hand has caret, ampersand, asterisk, insert and escape on top, then plus, ctrl, shift, alt and GUI, then tilde and underscore. The left thumb has backspace, space and QWERTY." >}}
 
 On the navigation layer, the left hand has the arrow keys (e s d f) and page up, page down, home, and end. It also
 has the \`, ', and " keys on the pinky. (This has worked way better than I thought it would, since I was used to using
@@ -76,7 +76,7 @@ row, for combining with the arrow keys for shortcuts. Then it also has insert, e
 
 #### Layer 2 (Numbers/Symbols) {#layer-2--numbers-symbols}
 
-{{< figure src="/split-keyboard/corne36/layer4.png" >}}
+{{< figure src="/split-keyboard/corne36/layer4.png" alt="Number and symbol layer. The left hand has exclamation mark, at, hash, dollar and percent on top, the four opening brackets and a backslash on the home row, and the closing brackets and a pipe below. The right hand has a number pad, with period, equals and colon to its left and plus, minus and slash to its right. The thumb keys are Minecraft, QWERTY, period, 0 and backspace." >}}
 
 On the number/symbol layer, I have the numbers arranged in a numpad layout for the right hand. Around it I have the
 symbols related to math and time, \*, =, :, +, -, /, ., 0. For the left hand, I have the brackets with the open bracket
@@ -87,7 +87,7 @@ row. Then I have the 1-5 shifted keys above, !, @, #, $, and %. Lastly, I includ
 
 #### Layer 3 (Function/Mouse) {#layer-3--function-mouse}
 
-{{< figure src="/split-keyboard/corne36/layer5.png" >}}
+{{< figure src="/split-keyboard/corne36/layer5.png" alt="Function and mouse layer. The left hand has three mouse speeds on the pinky, then wheel and pointer movement, then middle, right and left click. The right hand has the same three clicks, F1 to F9 laid out like a number pad, and F10, F11 and F12 down the pinky column. The thumb keys are Minecraft, QWERTY, adjust and navigation." >}}
 
 On the function/mouse layer, for the left hand I put the mouse keys. I rarely use these, but technically I don't need a
 mouse at all. I can do most window navigation with shortcuts, and eventually I may like to get rid of the mouse, but for
@@ -97,9 +97,9 @@ right of them has F10, F11, and F12 going down. That's pretty much it for that l
 
 #### Layer 4 (Gaming) and Layer 5 (Adjustment) {#layer-4--gaming--and-layer-5--adjustment}
 
-{{< figure src="/split-keyboard/corne36/layer3.png" >}}
+{{< figure src="/split-keyboard/corne36/layer3.png" alt="Gaming layer, labeled Minecraft. The left hand is tab, Q, W, E, R, then shift, A, S, D, F, then ctrl, 1, 2, 3, 4. The right hand is Y, U, I, O, P, then H, J, K, L, escape, then N, M, G, B, T. The thumb keys are F3, space, QWERTY, number, function and enter." >}}
 
-{{< figure src="/split-keyboard/corne36/layer6.png" >}}
+{{< figure src="/split-keyboard/corne36/layer6.png" alt="Adjustment layer. The left hand has reset, print screen, and keyboard light controls for on and off, cycle, hue, saturation and brightness. The right hand has num lock, caps lock, scroll lock, screen brightness, volume, mute and set QWERTY. The thumb keys are Minecraft, QWERTY, navigation and gaming." >}}
 
 These two layers are less interesting, but I am posting the screenshots of them for my own future reference. (Note: Technically layer 4 is actually layer 2, but that is for layer switching purposes.)
 
@@ -115,7 +115,7 @@ away from my keyboard, which is a program called Kanata.
 
 ### TOTEM Build {#totem-build}
 
-{{< figure src="/split-keyboard/totem/totemWireless.JPG" >}}
+{{< figure src="/split-keyboard/totem/totemWireless.JPG" alt="Wireless TOTEM split keyboard in white cases with clear switches and no keycaps. Each half has staggered columns, an extra outer pinky key and three thumb keys, and no cable joins the halves." >}}
 
 My wireless TOTEM keyboard.
 
@@ -128,7 +128,7 @@ integrated into my keyboard, and I like the trackball, but after having used bot
 ones much better. My thumb ends up being sore after a few weeks of the thumb ball, whereas the finger ones have not had that issue
 for me. Also because the Charybdis has a trackball, it cannot be wireless, and I really wanted to try a wireless keyboard.
 
-{{< figure src="/split-keyboard/totem/totemPCB.JPG" >}}
+{{< figure src="/split-keyboard/totem/totemPCB.JPG" alt="The two bare TOTEM circuit boards, white and black, still joined by small tabs, with no parts soldered on" >}}
 
 I ordered all the parts and the PCBs, and got to work building it! Here are a few tips that I remember from my time building:
 
@@ -143,7 +143,7 @@ I ordered all the parts and the PCBs, and got to work building it! Here are a fe
     not from the battery. On the other board, I wasn't careful turning it on/off, and broke the switch in the on position. This isn't the
     worst, as it lasts around a month on battery power, and has an auto-standby mode, but it's annoying.
 
-{{< figure src="/split-keyboard/totem/totemWiredPinks.JPG" >}}
+{{< figure src="/split-keyboard/totem/totemWiredPinks.JPG" alt="Wired TOTEM split keyboard in white cases with pink switches, joined by a coiled black cable. White keycaps are on the thumb keys, outer pinky keys and a few others." >}}
 
 My wired TOTEM keyboard.
 
@@ -173,26 +173,26 @@ I added was putting a shift for one word key on my pinky. This has worked out sl
 switching which shift key I hit. I am good at using the shift on the opposite side from where I'm typing, but because shift is on my middle finger, it
 blocks the d and k keys, depending on which hand is holding down the key.
 
-{{< figure src="/split-keyboard/totem/layer0.png" >}}
+{{< figure src="/split-keyboard/totem/layer0.png" alt="QWERTY layer. Three rows of five letters per hand, plus an outer pinky key on each side, number layer or escape on the left and caps word on the right. The thumb keys are delete, tab, enter, repeat, space and backspace." >}}
 
 -   Layer 0 (QWERTY)
 
-{{< figure src="/split-keyboard/totem/layer1.png" >}}
+{{< figure src="/split-keyboard/totem/layer1.png" alt="Navigation and symbol layer. The left hand has exclamation mark, at, hash, dollar and percent, then GUI, alt, square brackets and backslash, then parentheses, curly brackets and pipe. The right hand has caret, ampersand, asterisk, underscore and backtick, then left, down, up, right and single quote, then home, page down, page up, end and double quote." >}}
 
 -   Layer 1 (Navigation/Symbols)
 
-{{< figure src="/split-keyboard/totem/layer3.png" >}}
+{{< figure src="/split-keyboard/totem/layer3.png" alt="Number and function layer. The left hand has insert, caps lock and print screen on the pinky, F1 to F9 laid out like a number pad, and F12, F11 and F10 in the inner column. The right hand has a number pad, with asterisk, equals and colon to its left and plus, minus and slash to its right. The right thumb has period and 0." >}}
 
 -   Layer 2 (Numbers/Function)
 
-{{< figure src="/split-keyboard/totem/layer4.png" >}}
+{{< figure src="/split-keyboard/totem/layer4.png" alt="Adjustment layer. The left hand has alt, shift, ctrl and GUI, arrow keys, home, end, page up and page down, app, insert and reset. The right hand has num lock, scroll lock, volume up and down, mute, brightness, and previous, next and play." >}}
 
 -   Layer 3 (Adjustment)
 
 These photos are from the ZMK layout, but I copied it over to a QMK layout for both the TOTEM and the Corne. The photos are missing all the
 secondary functions when you tap and hold a key, as well as the key combos.
 
-{{< figure src="/split-keyboard/totem/layer0wMods.png" >}}
+{{< figure src="/split-keyboard/totem/layer0wMods.png" alt="The QWERTY layer in the ZMK Keymap Editor, with the second function printed on each key. The home row doubles as Windows, alt, shift and ctrl on the left and ctrl, shift, alt and Windows on the right. Escape, delete, tab and space also switch layers when held." >}}
 
 That's what the layers look like if you also visualize the home row mods, but I think it's more confusing if you don't know what you're looking at.
 I got the image from a [ZMK Keymap Editor](https://nickcoutsos.github.io/keymap-editor/) with a GUI, which was very handy to help me learn ZMK and copy over my QMK keymap.
