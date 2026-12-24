@@ -71,6 +71,7 @@ class DrivewayCalculator {
 		if (positionSlider) {
 			positionSlider.addEventListener('input', e => {
 				document.getElementById('positionValue').textContent = e.target.value;
+				this.calculate();
 				this.draw();
 			});
 		}

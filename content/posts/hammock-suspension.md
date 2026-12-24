@@ -66,7 +66,7 @@ case of overthinking a problem when a $5 solution exists.
       <br />
       <label for="length1type">length 1 type:</label>
       <select id="length1type">
-        <option value="loop" default>continuous loop</option>
+        <option value="loop" selected>continuous loop</option>
         <option value="dogbone">dogbone</option>
       </select>
     </div>
@@ -77,7 +77,7 @@ case of overthinking a problem when a $5 solution exists.
       <label for="length2type">length 2 type:</label>
       <select id="length2type">
         <option value="loop">continuous loop</option>
-        <option value="dogbone" default>dogbone</option>
+        <option value="dogbone" selected>dogbone</option>
       </select>
     </div>
     <div class="numbers">
@@ -87,7 +87,7 @@ case of overthinking a problem when a $5 solution exists.
       <label for="length3type">length 3 type:</label>
       <select id="length3type">
         <option value="loop">continuous loop</option>
-        <option value="dogbone" default>dogbone</option>
+        <option value="dogbone" selected>dogbone</option>
       </select>
     </div>
     <div class="numbers">
@@ -97,7 +97,7 @@ case of overthinking a problem when a $5 solution exists.
       <label for="length4type">length 4 type:</label>
       <select id="length4type">
         <option value="loop">continuous loop</option>
-        <option value="dogbone" default>dogbone</option>
+        <option value="dogbone" selected>dogbone</option>
       </select>
     </div>
   </div>

@@ -176,13 +176,8 @@ function sortTable(column) {
 		if (aVal === '') return 1;
 		if (bVal === '') return -1;
 
-		return isAsc
-			? isNaN(aVal)
-				? aVal.localeCompare(bVal)
-				: Number(aVal) - Number(bVal)
-			: isNaN(bVal)
-			? bVal.localeCompare(aVal)
-			: Number(bVal) - Number(aVal);
+		const order = isNaN(aVal) || isNaN(bVal) ? aVal.localeCompare(bVal, undefined, { numeric: true }) : aVal - bVal;
+		return isAsc ? order : -order;
 	});
 
 	const tbody = table.querySelector('tbody');
