@@ -1,47 +1,17 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { BASELINE, ROOT, commentLines, commentsIn, countCommentLines, sourceFiles } from './comments.mjs';
+import { commentLines, commentsIn, countCommentLines, sourceFiles } from './comments.mjs';
 
 const ADVICE =
 	'Delete the comment instead. If it records a decision a reader could not work out from the code, move it into an ADR in docs/adr/ and delete it here.';
 
-const baseline = JSON.parse(readFileSync(join(ROOT, BASELINE), 'utf8'));
-
-function committedBaseline() {
-	for (const ref of ['origin/main', 'main']) {
-		try {
-			return JSON.parse(execFileSync('git', ['show', `${ref}:${BASELINE}`], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }));
-		} catch {}
-	}
-	return null;
-}
-
-test('no file has more comment lines than the baseline allows', () => {
-	const over = Object.entries(countCommentLines())
-		.filter(([file, n]) => n > (baseline[file] ?? 0))
-		.map(([file, n]) => `${file}: ${n} comment line(s), baseline allows ${baseline[file] ?? 0}. ${ADVICE}`);
+test('no source file has a comment', () => {
+	const over = Object.entries(countCommentLines()).map(([file, n]) => `${file}: ${n} comment line(s). ${ADVICE}`);
 	assert.deepEqual(over, []);
-});
-
-test('the baseline matches the comments still in the code', () => {
-	const counts = countCommentLines();
-	const slack = Object.entries(baseline)
-		.filter(([file, n]) => (counts[file] ?? 0) < n)
-		.map(([file, n]) => `${file}: baseline ${n}, now ${counts[file] ?? 0}`);
-	assert.deepEqual(slack, [], `Lower these entries in ${BASELINE}:\n${slack.join('\n')}`);
-});
-
-test('the baseline only goes down', t => {
-	const committed = committedBaseline();
-	if (!committed) return t.skip(`${BASELINE} is not on main yet`);
-	const raised = Object.entries(baseline)
-		.filter(([file, n]) => n > (committed[file] ?? 0))
-		.map(([file, n]) => `${file}: ${committed[file] ?? 0} on main, ${n} here`);
-	assert.deepEqual(raised, [], `${BASELINE} may only go down. ${ADVICE}\n${raised.join('\n')}`);
 });
 
 test('the scanner skips strings, regexes, directives, and docstrings', () => {
