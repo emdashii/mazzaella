@@ -263,6 +263,36 @@ from = "/posts/sinister.org"
 to = "/posts/sinister/index.org"
 status = 301
 
+[[redirects]]
+from = "/posts/lilypoint-update.md"
+to = "/posts/lilypoint-update/index.md"
+status = 301
+
+[[redirects]]
+from = "/posts/lilypoint-update.org"
+to = "/posts/lilypoint-update/index.org"
+status = 301
+
+[[redirects]]
+from = "/posts/on-ai-agents.md"
+to = "/posts/on-ai-agents/index.md"
+status = 301
+
+[[redirects]]
+from = "/posts/on-ai-agents.org"
+to = "/posts/on-ai-agents/index.org"
+status = 301
+
+[[redirects]]
+from = "/posts/on-reading-and-writing-with-ai.md"
+to = "/posts/on-reading-and-writing-with-ai/index.md"
+status = 301
+
+[[redirects]]
+from = "/posts/on-reading-and-writing-with-ai.org"
+to = "/posts/on-reading-and-writing-with-ai/index.org"
+status = 301
+
 # [[redirects]]
 # from = "/posts/:slug.md"
 # to = "/posts/:slug/index.md"

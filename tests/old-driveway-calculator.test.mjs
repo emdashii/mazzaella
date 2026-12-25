@@ -38,3 +38,24 @@ test('a car that clears the curve is not reported as scraping', () => {
 	assert.equal(shown.willScrape, false);
 	assert.ok(Math.abs(shown.centerClearance - 0.35) < 0.01, `center clearance ${shown.centerClearance}`);
 });
+
+test('moving the car updates the scrape answer', () => {
+	const elements = {};
+	const element = id => (elements[id] ??= { value: '', style: {}, addEventListener: (type, listener) => (elements[id][type] = listener) });
+	const values = { wheelbase: 108, clearance: 5, angle: 13, radius: 100, carPosition: -100 };
+	for (const [id, value] of Object.entries(values)) element(id).value = String(value);
+	globalThis.document = { getElementById: element };
+	try {
+		const calculator = new DrivewayCalculator();
+		calculator.draw = () => {};
+		calculator.setupEventListeners();
+		const answers = [-100, -50, 20].map(position => {
+			elements.carPosition.value = String(position);
+			elements.carPosition.input({ target: elements.carPosition });
+			return elements.willScrape?.textContent;
+		});
+		assert.deepEqual(answers, ['NO', 'YES', 'NO']);
+	} finally {
+		delete globalThis.document;
+	}
+});

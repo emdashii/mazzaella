@@ -40,6 +40,12 @@ describe('hammock suspension page', { skip: skip ?? false }, () => {
 		assert.equal(error, '');
 	});
 
+	test('a blank form starts with one loop and three dogbones', async () => {
+		await b.goto('/posts/hammock-suspension/');
+		const types = await b.run(() => [1, 2, 3, 4].map(n => document.getElementById(`length${n}type`).value));
+		assert.deepEqual(types, ['loop', 'dogbone', 'dogbone', 'dogbone']);
+	});
+
 	test('fractional lengths are accepted', async () => {
 		const { valid, results } = await submit({ length1: 6.5, minBuryLength: 0 });
 		assert.equal(valid, true);

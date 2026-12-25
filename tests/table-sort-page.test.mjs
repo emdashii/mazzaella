@@ -70,6 +70,21 @@ describe('table sorting by keyboard', { skip: skip ?? false }, () => {
 		await sortByKeyboard('#collectionTable', 'game');
 	});
 
+	test('age ranges and player counts sort by number, not by their first digit', async () => {
+		await b.goto('/posts/board-games/');
+		await until(b, () => document.querySelectorAll('#collectionTable tbody tr').length > 1);
+		for (const column of ['bggrecagerange', 'bggrecplayers', 'bggbestplayers']) {
+			const values = await b.run(key => {
+				const th = document.querySelector(`#collectionTable th[data-column="${key}"]`);
+				th.click();
+				return [...document.querySelectorAll('#collectionTable tbody tr')].map(tr => tr.cells[th.cellIndex].textContent).filter(Boolean);
+			}, column);
+			const first = values.map(v => parseInt(v, 10));
+			assert.ok(new Set(first).size > 1, `${column} has several values`);
+			assert.deepEqual(first, [...first].sort((x, y) => x - y), `${column}: ${[...new Set(values)].join(' | ')}`);
+		}
+	});
+
 	test('played games sort by keyboard, and refreshing keeps one set of headers', async () => {
 		await b.goto('/posts/games-played/');
 		await b.run(data => localStorage.setItem('bgg_plays_data', JSON.stringify({ ...data, timestamp: Date.now() })), PLAYS);
