@@ -5,11 +5,6 @@ document.addEventListener('DOMContentLoaded', function () {
 	form.addEventListener('submit', function (e) {
 		e.preventDefault();
 		calculateWorkHours();
-		document.querySelectorAll('p').forEach(p => {
-			const content = p.textContent;
-			const highlighted = content.replace(/\d+(?:\.\d+)?/g, match => `<span class="number">${match}</span>`);
-			p.innerHTML = highlighted;
-		});
 	});
 
 	function countWorkDays(year, month, firstDate, lastDate) {
