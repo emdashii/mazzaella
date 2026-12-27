@@ -6,4 +6,4 @@ repo public.
 
 Source files carry no comments. `tests/comments.test.mjs` fails on a new one:
 delete it, or move a decision a reader could not work out from the code into an
-ADR in `docs/adr/`. `tests/comment-baseline.json` may only go down.
+ADR in `docs/adr/`.

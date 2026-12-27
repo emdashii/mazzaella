@@ -4,7 +4,6 @@ import { extname, join, resolve } from 'node:path';
 import { parse } from 'acorn';
 
 export const ROOT = resolve(import.meta.dirname, '..');
-export const BASELINE = 'tests/comment-baseline.json';
 
 const SCANNED = new Set(['.js', '.mjs', '.cjs', '.css', '.scss', '.html', '.ps1']);
 const SKIPPED_DIRS = ['content/', 'themes/', 'public/', 'resources/', 'node_modules/'];
