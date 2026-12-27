@@ -229,19 +229,7 @@ function parsePlayData(xml) {
 			quantity: parseInt(playElement.getAttribute('quantity'), 10) || 1,
 			gameId: playElement.querySelector('item').getAttribute('objectid'),
 			gameName: playElement.querySelector('item').getAttribute('name'),
-			players: [],
 		};
-
-		const playerElements = playElement.querySelectorAll('player');
-		playerElements.forEach(playerElement => {
-			play.players.push({
-				name: playerElement.getAttribute('name'),
-				userid: playerElement.getAttribute('userid'),
-				win: playerElement.getAttribute('win') === '1',
-				score: playerElement.getAttribute('score'),
-				color: playerElement.getAttribute('color'),
-			});
-		});
 
 		plays.push(play);
 	});
@@ -398,8 +386,6 @@ function formatCellData(value, column) {
 			return value ? parseFloat(value).toFixed(1) : '1.0';
 		case 'avgweight':
 			return value ? parseFloat(value).toFixed(1) : '';
-		case 'playerWins':
-		case 'playerPlays':
 		case 'quantity':
 			return value.toString();
 		default:

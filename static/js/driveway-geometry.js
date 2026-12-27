@@ -45,12 +45,6 @@
 		return a.y + t * (b.y - a.y);
 	}
 
-	function slopeAt(ground, x) {
-		const p = ground.pts;
-		const i = segmentIndex(ground, x);
-		return (p[i + 1].y - p[i].y) / (p[i + 1].x - p[i].x);
-	}
-
 	function wheelCenterY(ground, x, r) {
 		const p = ground.pts;
 		let best = -Infinity;
@@ -229,7 +223,6 @@
 		PRESETS,
 		buildGround,
 		heightAt,
-		slopeAt,
 		wheelCenterY,
 		underside,
 		pose,

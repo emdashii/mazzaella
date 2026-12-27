@@ -18,11 +18,6 @@ document.addEventListener('DOMContentLoaded', function () {
 	form.addEventListener('submit', function (e) {
 		e.preventDefault();
 		calculateSuspensionOptions();
-		document.querySelectorAll('p').forEach(p => {
-			const content = p.textContent;
-			const highlighted = content.replace(/\d+(?:\.\d+)?/g, match => `<span class="number">${match}</span>`);
-			p.innerHTML = highlighted;
-		});
 	});
 	function isPositive(number) {
 		return Number.isFinite(number) && number > 0;
